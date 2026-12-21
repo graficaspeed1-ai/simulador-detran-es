@@ -139,7 +139,426 @@ const Q=[
 ["A bateria do veículo tem a função principal de:","alimentar o sistema elétrico e dar a partida","resfriar o motor","calibrar os pneus","filtrar o ar"],
 ["O nível do fluido de freio deve ser verificado:","periodicamente, no reservatório","somente quando o freio falhar","a cada 10 anos","nunca"],
 ["Amortecedores desgastados prejudicam:","a estabilidade e a frenagem do veículo","somente o conforto","apenas o ruído","apenas o consumo"],
-["O alinhamento e o balanceamento das rodas ajudam a:","reduzir o desgaste irregular dos pneus e as vibrações","aumentar a poluição","diminuir a aderência","aquecer o motor"]
+["O alinhamento e o balanceamento das rodas ajudam a:","reduzir o desgaste irregular dos pneus e as vibrações","aumentar a poluição","diminuir a aderência","aquecer o motor"],
+["Qual é a idade mínima para obter a Autorização para Conduzir Ciclomotor (ACC)?", "18 anos", "16 anos", "17 anos", "21 anos"],
+["A ACC autoriza conduzir qual tipo de veículo?", "Ciclomotor", "Motocicleta de qualquer cilindrada", "Automóvel de passeio", "Quadriciclo de carga"],
+["Para conduzir motocicleta, motoneta ou triciclo motorizado, é exigida qual categoria?", "Categoria A", "Categoria B", "Categoria C", "ACC"],
+["A categoria B permite conduzir automóvel com lotação máxima de quantos lugares, excluído o condutor?", "8 lugares", "5 lugares", "9 lugares", "12 lugares"],
+["Qual é o peso bruto total máximo do veículo abrangido pela categoria B?", "3.500 kg", "2.500 kg", "4.500 kg", "6.000 kg"],
+["Para conduzir veículo de carga com peso bruto total acima de 3.500 kg, exige-se no mínimo qual categoria?", "Categoria C", "Categoria B", "Categoria D", "Categoria A"],
+["Veículo destinado ao transporte de mais de oito passageiros, excluído o condutor, exige qual categoria?", "Categoria D", "Categoria B", "Categoria C", "Categoria E apenas"],
+["A categoria E é exigida para combinação de veículos cuja unidade acoplada tenha peso bruto total superior a quanto?", "6.000 kg", "3.500 kg", "4.500 kg", "1.500 kg"],
+["Qual é o prazo de validade da Permissão para Dirigir (PPD)?", "1 ano", "6 meses", "2 anos", "5 anos"],
+["Durante o período da PPD, o condutor não obterá a CNH definitiva se cometer infração de qual natureza?", "Grave ou gravíssima, ou for reincidente em infração média", "Leve, ainda que uma única vez", "Média, ainda que uma única vez", "Apenas gravíssima com suspensão"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em rodovia de pista dupla para automóveis e motocicletas é de quanto?", "110 km/h", "100 km/h", "120 km/h", "90 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em rodovia de pista dupla para os demais veículos é de quanto?", "90 km/h", "80 km/h", "110 km/h", "70 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em estrada é de quanto?", "60 km/h", "80 km/h", "50 km/h", "70 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em via urbana de trânsito rápido é de quanto?", "80 km/h", "60 km/h", "70 km/h", "90 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em via arterial é de quanto?", "60 km/h", "50 km/h", "40 km/h", "80 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em via coletora é de quanto?", "40 km/h", "30 km/h", "50 km/h", "60 km/h"],
+["Onde não houver sinalização regulamentadora, a velocidade máxima em via local é de quanto?", "30 km/h", "20 km/h", "40 km/h", "50 km/h"],
+["Transitar em velocidade superior à máxima permitida em até 20% é infração de qual natureza?", "Média", "Leve", "Grave", "Gravíssima"],
+["Transitar em velocidade superior à máxima permitida em mais de 50% é infração de qual natureza?", "Gravíssima, com suspensão do direito de dirigir", "Grave", "Média", "Leve"],
+["Diante de escola, hospital ou grande movimentação de pedestres, o condutor deve fazer o quê quanto à velocidade?", "Reduzir a velocidade de forma compatível com a segurança", "Manter a velocidade máxima da via", "Acelerar para liberar a via rapidamente", "Usar apenas a buzina e seguir"],
+["Em cruzamento não sinalizado, entre veículos que se aproximam por vias diferentes, quem tem preferência?", "O que vier pela direita do outro", "O que vier pela esquerda do outro", "O veículo maior", "O veículo mais rápido"],
+["Em rotatória, quem tem preferência de passagem?", "O veículo que já estiver circulando nela", "O veículo que estiver entrando", "O veículo maior", "O veículo que vier pela esquerda"],
+["Entre um veículo sobre trilhos e outro veículo, em cruzamento, quem tem preferência?", "O veículo sobre trilhos", "O automóvel", "O veículo mais leve", "Quem buzinar primeiro"],
+["Ao sair de garagem ou lote lindeiro para entrar na via, o condutor deve fazer o quê?", "Parar e dar preferência aos veículos e pedestres da via", "Entrar rapidamente antes dos demais", "Buzinar e entrar sem parar", "Dar preferência apenas a veículos grandes"],
+["Quando o semáforo abre para os veículos, mas ainda há pedestre concluindo a travessia na faixa, o condutor deve fazer o quê?", "Aguardar o pedestre concluir a travessia", "Avançar desviando do pedestre", "Buzinar para o pedestre apressar", "Avançar lentamente sobre a faixa"],
+["Veículo de emergência em serviço urgente, com sinais sonoros e luminosos acionados, tem qual prerrogativa?", "Prioridade de trânsito e livre circulação, respeitada a segurança", "Direito de estacionar em qualquer lugar sem risco", "Isenção de obedecer à sinalização em qualquer hipótese", "Preferência apenas sobre pedestres"],
+["Ao ouvir sirene de ambulância em serviço de urgência, os demais condutores devem fazer o quê?", "Deslocar-se para a direita e parar, liberando a passagem", "Acelerar à frente da ambulância", "Parar no meio da pista", "Seguir colado atrás da ambulância"],
+["Em via com faixa de pedestres sem semáforo, havendo pedestre atravessando, o condutor deve fazer o quê?", "Parar e dar preferência ao pedestre", "Desviar sem reduzir", "Buzinar e manter a velocidade", "Passar antes do pedestre"],
+["Quem tem preferência quando um veículo vai entrar em via de maior fluxo vindo de via secundária sinalizada com placa de parada obrigatória?", "Os veículos que já circulam na via principal", "O veículo da via secundária", "O veículo que estiver mais rápido", "O veículo de passeio"],
+["Em conversão à esquerda em cruzamento, o condutor deve ceder passagem a quem?", "Aos veículos em sentido contrário que sigam em frente ou à direita", "Apenas aos veículos atrás dele", "A ninguém, pois a conversão dá preferência", "Somente a veículos de carga"],
+["Como regra geral, a ultrapassagem deve ser feita por qual lado?", "Pela esquerda", "Pela direita", "Pelo acostamento", "Por qualquer lado"],
+["Quando é permitido ultrapassar pela direita?", "Quando o veículo da frente estiver sinalizando que vai entrar à esquerda", "Sempre que houver espaço", "Quando a via tiver acostamento largo", "Durante a noite, com farol alto"],
+["É proibido ultrapassar em qual situação?", "Em curvas e aclives sem visibilidade suficiente", "Em reta com boa visibilidade e faixa permitida", "Em via com duas faixas no mesmo sentido", "Quando o veículo da frente for lento e houver faixa livre"],
+["Antes de iniciar uma ultrapassagem, o condutor deve certificar-se de quê?", "De que nenhum condutor atrás iniciou manobra para ultrapassá-lo", "Apenas de que o veículo da frente é lento", "De que pode usar o acostamento", "De que a buzina foi acionada continuamente"],
+["Ao ser ultrapassado, o condutor do veículo mais lento deve fazer o quê?", "Facilitar a ultrapassagem, sem acelerar", "Acelerar para impedir a manobra", "Deslocar-se para a esquerda", "Frear bruscamente"],
+["Ultrapassar pela contramão sobre faixa de pedestres é o quê?", "Proibido", "Permitido se não houver pedestre", "Permitido à noite", "Permitido para motocicletas"],
+["É proibida a ultrapassagem pela contramão em qual local?", "Pontes, viadutos e túneis", "Retas longas sinalizadas", "Vias com canteiro central", "Faixas exclusivas no mesmo sentido"],
+["Ao ultrapassar ciclista, o condutor deve manter distância lateral mínima de quanto?", "1,5 metro", "0,5 metro", "1 metro", "Não há distância mínima prevista"],
+["Ultrapassar veículo parado em fila junto a sinal luminoso ou cancela, pela contramão, é o quê?", "Proibido", "Permitido se a fila estiver parada", "Permitido para veículos pequenos", "Permitido com pisca-alerta ligado"],
+["Depois de ultrapassar, o condutor deve retornar à faixa de origem fazendo o quê?", "Sinalizar e retornar sem fechar o veículo ultrapassado", "Retornar imediatamente, bem próximo ao ultrapassado", "Retornar sem sinalizar", "Permanecer na contramão até o próximo cruzamento"],
+["Qual é a diferença básica entre parar e estacionar?", "Parada é imobilização breve para embarque ou desembarque; estacionamento é imobilização por tempo superior", "Parada ocorre só à noite; estacionamento só de dia", "Parada exige motor ligado; estacionamento exige freio de mão", "Não há diferença no CTB"],
+["É proibido estacionar a menos de quantos metros do bordo do alinhamento da via transversal (esquina)?", "5 metros", "3 metros", "10 metros", "1 metro"],
+["Estacionar junto a hidrante de incêndio é o quê?", "Proibido", "Permitido por até 15 minutos", "Permitido com pisca-alerta", "Permitido à noite"],
+["Estacionar sobre calçada, passeio ou faixa de pedestres é o quê?", "Proibido", "Permitido se restar passagem para pedestres", "Permitido para carga e descarga rápida", "Permitido aos domingos"],
+["Em via com acostamento, onde deve ser feita a parada de emergência, sempre que possível?", "No acostamento, fora da pista de rolamento", "No centro da pista", "Sobre a faixa de pedestres", "Na contramão"],
+["Estacionar em local sinalizado como proibido é infração de qual natureza, em regra?", "Média", "Leve", "Grave", "Gravíssima"],
+["Estacionar em vaga reservada a pessoa com deficiência sem credencial é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["Ao estacionar em aclive sem meio-fio, além de frear, o condutor deve fazer o quê com as rodas?", "Voltá-las para o lado da pista, apoiando o veículo com segurança", "Deixá-las retas", "Voltá-las para fora da via sem freio", "Remover a chave apenas"],
+["Parar sobre faixa de pedestres na mudança de sinal luminoso é o quê?", "Proibido", "Permitido se o pedestre esperar", "Permitido com pisca-alerta", "Permitido fora do horário comercial"],
+["Estacionar afastado da guia da calçada a mais de 1 metro é infração de qual natureza?", "Grave", "Leve", "Média", "Não é infração"],
+["As placas de regulamentação, em regra, têm qual característica?", "Fundo branco e orla vermelha, com mensagens de obrigação ou proibição", "Fundo amarelo e símbolos pretos de advertência", "Fundo verde com informações de destino", "Fundo azul com serviços auxiliares"],
+["As placas de advertência, em regra, têm qual cor predominante?", "Amarela", "Vermelha", "Verde", "Marrom"],
+["A placa octogonal vermelha com a palavra PARE significa o quê?", "Parada obrigatória", "Dê a preferência", "Proibido parar", "Sentido proibido"],
+["A placa triangular invertida de regulamentação significa o quê?", "Dê a preferência", "Parada obrigatória", "Proibido virar", "Pista escorregadia"],
+["Linha contínua amarela no centro da pista indica o quê?", "Proibição de ultrapassagem e de deslocamento lateral para transpor a linha", "Permissão de ultrapassagem nos dois sentidos", "Faixa exclusiva de ônibus", "Local de estacionamento"],
+["Linha seccionada branca entre faixas de mesmo sentido indica o quê?", "Permissão de mudança de faixa, respeitada a segurança", "Proibição de mudança de faixa", "Contramão obrigatória", "Área de pedestres"],
+["No semáforo, a luz amarela significa o quê?", "Atenção, indicando que o sinal vai fechar", "Passagem livre", "Parada obrigatória imediata em qualquer posição", "Conversão livre"],
+["Gestos do agente de trânsito prevalecem sobre o quê?", "Sobre as normas de circulação e os demais sinais", "Apenas sobre placas de indicação", "Somente sobre marcações no pavimento", "Nada, pois o semáforo sempre prevalece"],
+["A sinalização horizontal zebrada (área de conflito) indica o quê?", "Área em que não se deve parar ou estacionar", "Vaga de estacionamento rápido", "Faixa de ciclistas", "Local de carga e descarga"],
+["Placas de indicação de destino e distância servem principalmente para quê?", "Orientar o condutor quanto a locais e percursos", "Proibir manobras", "Advertir sobre curvas", "Reservar vagas"],
+["Quais documentos de porte obrigatório o condutor deve ter ao dirigir, em meio físico ou digital?", "Documento de habilitação e documento de registro e licenciamento do veículo", "Apenas documento de identidade", "Apenas comprovante de residência", "Carteira de trabalho e título de eleitor"],
+["A CNH digital tem qual validade em relação à impressa?", "A mesma validade jurídica", "Validade apenas para consulta", "Validade só dentro do estado emissor", "Nenhuma validade perante a fiscalização"],
+["Por qual aplicativo oficial é possível acessar a CNH e o CRLV digitais?", "Carteira Digital de Trânsito (CDT)", "Aplicativo do banco do condutor", "Rede social do órgão de trânsito", "Aplicativo de mensagens"],
+["Dirigir sem portar o documento de habilitação, quando o condutor é habilitado, é infração de qual natureza?", "Leve", "Gravíssima", "Grave", "Não é infração em nenhuma hipótese"],
+["Dirigir veículo sem estar devidamente licenciado é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["O Certificado de Registro e Licenciamento de Veículo é conhecido por qual sigla?", "CRLV", "CRV apenas", "CNH", "ACC"],
+["A fiscalização pode verificar o licenciamento por meio eletrônico, dispensando a apresentação física em qual situação?", "Quando o sistema permite verificar que o veículo está licenciado", "Nunca", "Apenas em rodovias federais", "Apenas para veículos novos"],
+["Entregar a direção a pessoa não habilitada é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["Permitir que pessoa com CNH suspensa conduza seu veículo é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["O documento de habilitação deve ser apresentado a quem, quando solicitado em fiscalização?", "À autoridade de trânsito ou a seus agentes", "A qualquer pedestre", "Apenas ao juiz", "Somente na delegacia"],
+["Quantos pontos gera uma infração leve?", "3 pontos", "2 pontos", "4 pontos", "5 pontos"],
+["Quantos pontos gera uma infração média?", "4 pontos", "3 pontos", "5 pontos", "7 pontos"],
+["Quantos pontos gera uma infração grave?", "5 pontos", "4 pontos", "7 pontos", "3 pontos"],
+["Quantos pontos gera uma infração gravíssima?", "7 pontos", "5 pontos", "10 pontos", "4 pontos"],
+["Qual é o limite de pontos em 12 meses para suspensão quando não há infração gravíssima no período?", "40 pontos", "30 pontos", "20 pontos", "50 pontos"],
+["Qual é o limite de pontos em 12 meses para suspensão quando há uma infração gravíssima no período?", "30 pontos", "40 pontos", "20 pontos", "35 pontos"],
+["Qual é o limite de pontos em 12 meses para suspensão quando há duas ou mais infrações gravíssimas no período?", "20 pontos", "30 pontos", "40 pontos", "25 pontos"],
+["Avançar o sinal vermelho do semáforo é infração de qual natureza?", "Gravíssima", "Grave", "Média", "Leve"],
+["Usar o celular segurando-o ou manuseando-o ao dirigir é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["Não usar o cinto de segurança é infração de qual natureza?", "Grave", "Leve", "Média", "Gravíssima"],
+["Dirigir sob influência de álcool, constatada por teste, é infração de qual natureza?", "Gravíssima, com multa multiplicada e suspensão por 12 meses", "Grave, sem suspensão", "Média, com retenção do veículo apenas", "Leve, se não houver acidente"],
+["Recusar-se ao teste do etilômetro (bafômetro) gera qual consequência administrativa?", "Infração gravíssima, multa multiplicada e suspensão por 12 meses", "Apenas advertência", "Nenhuma consequência", "Infração leve"],
+["A partir de qual concentração de álcool por litro de sangue configura-se, em regra, crime de trânsito ao dirigir?", "6 decigramas por litro de sangue", "2 decigramas por litro de sangue", "1 decigrama por litro de sangue", "10 decigramas por litro de sangue"],
+["No ar alveolar, o crime de embriaguez ao volante configura-se a partir de quanto?", "0,34 miligrama de álcool por litro de ar alveolar", "0,05 miligrama por litro", "0,10 miligrama por litro", "1 miligrama por litro"],
+["Qual é o prazo geral de suspensão do direito de dirigir por acúmulo de pontos, na primeira ocorrência?", "De 6 meses a 1 ano", "De 1 a 3 meses", "De 2 a 5 anos", "Apenas 30 dias"],
+["Dirigir com a CNH suspensa pode levar a qual penalidade?", "Cassação do documento de habilitação", "Apenas multa leve", "Advertência por escrito", "Perda de 3 pontos"],
+["Após a cassação, depois de quanto tempo o condutor pode requerer a reabilitação?", "2 anos", "6 meses", "1 ano", "5 anos"],
+["Disputar corrida por espírito de emulação (racha) em via pública é infração de qual natureza?", "Gravíssima, com suspensão do direito de dirigir", "Grave", "Média", "Leve"],
+["Forçar passagem entre veículos que transitam em sentidos opostos, gerando risco, é infração de qual natureza?", "Gravíssima, com suspensão", "Grave", "Média", "Leve"],
+["Para voltar a dirigir após suspensão por pontos, além de cumprir o prazo, o condutor deve fazer o quê?", "Curso de reciclagem e aprovação em prova teórica", "Apenas pagar as multas", "Refazer todo o processo de primeira habilitação", "Apenas exame médico"],
+["Criança com menos de 10 anos e menos de 1,45 m de altura deve ser transportada onde?", "No banco traseiro, com dispositivo de retenção adequado", "No banco dianteiro, no colo de adulto", "No banco traseiro, sem cinto", "Na caçamba, sentada"],
+["Para bebê de até 1 ano de idade, qual dispositivo de retenção é indicado?", "Bebê conforto ou conversível, de costas para o movimento", "Assento de elevação", "Apenas cinto de segurança do veículo", "Cadeirinha de frente para o movimento"],
+["Para criança maior de 1 ano até 4 anos, qual dispositivo é indicado?", "Cadeirinha", "Bebê conforto", "Assento de elevação sem cinto", "Apenas cinto de três pontos"],
+["Para criança maior de 4 anos até 7 anos e meio, qual dispositivo é indicado?", "Assento de elevação com cinto de segurança", "Bebê conforto", "Cadeirinha de costas", "Nenhum dispositivo"],
+["Transportar criança em desacordo com as normas de segurança é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["O uso do cinto de segurança é obrigatório para quem?", "Condutor e todos os passageiros", "Apenas o condutor", "Apenas passageiros da frente", "Apenas em rodovias"],
+["Transportar passageiros no compartimento de carga é, em regra, o quê?", "Proibido", "Permitido em trajetos curtos", "Permitido com cinto improvisado", "Permitido à noite"],
+["A carga transportada não pode fazer o quê?", "Arrastar-se, cair ou comprometer a estabilidade e a segurança do veículo", "Ultrapassar levemente a altura da cabine em qualquer caso", "Ser coberta com lona", "Ser amarrada com cintas"],
+["Carga indivisível que exceda os limites regulamentares exige o quê?", "Autorização especial de trânsito", "Apenas pisca-alerta ligado", "Apenas viajar à noite", "Nenhuma providência"],
+["Em veículo de carga, o excesso de peso é fiscalizado principalmente por quê?", "Compromete a segurança, a via e o desempenho do veículo", "Aumenta apenas o consumo", "Melhora a estabilidade", "Não traz risco algum"],
+["O condutor de motocicleta deve usar qual equipamento de proteção obrigatório?", "Capacete de segurança com viseira ou óculos de proteção", "Apenas boné", "Capacete apenas em rodovia", "Nenhum, se for trajeto curto"],
+["O passageiro de motocicleta deve usar o quê?", "Capacete de segurança", "Apenas segurar-se no condutor", "Capacete somente à noite", "Nada, pois a obrigação é só do condutor"],
+["Transportar em motocicleta criança menor de quantos anos é proibido?", "10 anos", "7 anos", "5 anos", "12 anos"],
+["Conduzir motocicleta com os faróis apagados é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["O motociclista deve circular em qual posição na faixa, em regra?", "No centro da faixa, como os demais veículos", "Sobre a linha divisória das faixas", "No acostamento", "Colado ao meio-fio"],
+["Quando houver ciclovia ou ciclofaixa, o ciclista deve circular onde?", "Na ciclovia ou ciclofaixa", "Na calçada", "Na contramão da pista", "No canteiro central"],
+["Na falta de ciclovia, o ciclista deve circular onde?", "Nos bordos da pista de rolamento, no mesmo sentido dos veículos", "Na contramão, para ver os carros", "No centro da pista", "Sobre a faixa de pedestres pedalando"],
+["Quais equipamentos são obrigatórios na bicicleta, segundo o CTB?", "Campainha, sinalização noturna e espelho retrovisor do lado esquerdo", "Capacete, luvas e joelheira", "Farol alto e buzina elétrica", "Placa de identificação e licenciamento"],
+["Ao atravessar a via, o pedestre deve fazer o quê?", "Usar a faixa de pedestres ou passagem destinada, olhando para os dois lados", "Atravessar correndo entre os carros", "Atravessar em diagonal falando ao celular", "Atravessar sempre fora da faixa"],
+["Pedestre que atravessa fora da faixa, a menos de 50 metros dela, está fazendo o quê?", "Descumprindo a norma de travessia, devendo usar a faixa próxima", "Exercendo preferência absoluta", "Agindo corretamente se buzinar", "Agindo corretamente à noite"],
+["Via rural pavimentada é classificada como o quê?", "Rodovia", "Estrada", "Via arterial", "Via local"],
+["Via rural não pavimentada é classificada como o quê?", "Estrada", "Rodovia", "Via coletora", "Via de trânsito rápido"],
+["Acostamento destina-se principalmente a quê?", "Parada ou estacionamento de emergência e circulação de pedestres e bicicletas onde não houver local próprio", "Ultrapassagem de veículos lentos", "Estacionamento rotineiro em rodovia", "Faixa adicional de tráfego"],
+["Transitar pelo acostamento para fugir do congestionamento é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["Em via de mão dupla sem sinalização, o condutor deve manter-se onde?", "À direita da pista", "À esquerda da pista", "No centro da pista", "Sobre a linha divisória"],
+["Conversão à direita deve ser precedida de quê?", "Sinalização e aproximação do bordo direito da pista", "Buzina prolongada", "Farol alto", "Parada no centro da via"],
+["Retorno em local proibido pela sinalização é o quê?", "Proibido", "Permitido com pisca-alerta", "Permitido à noite", "Permitido para veículos pequenos"],
+["Mudar de faixa sem sinalizar previamente é o quê?", "Infração de trânsito", "Permitido se não houver outros veículos", "Permitido em via local", "Obrigatório em congestionamento"],
+["Em congestionamento, o condutor deve evitar o quê?", "Parar sobre cruzamento ou faixa de pedestres, bloqueando a passagem", "Manter distância do veículo da frente", "Observar a sinalização", "Reduzir a velocidade"],
+["Veículo lento, havendo faixa apropriada à direita, deve circular onde?", "Na faixa da direita", "Na faixa da esquerda", "No acostamento", "No canteiro central"],
+["Durante a noite, em via urbana, o condutor deve usar qual luz?", "Farol baixo", "Farol alto sempre", "Apenas luz de posição", "Nenhuma luz se a via for iluminada"],
+["Em rodovia de pista simples, fora do perímetro urbano, durante o dia, o condutor deve fazer o quê?", "Manter o farol baixo aceso", "Manter os faróis apagados", "Usar farol alto", "Usar apenas pisca-alerta"],
+["Sob chuva, neblina ou cerração, o condutor deve usar qual luz?", "Farol baixo", "Farol alto", "Apenas luz de posição", "Nenhuma luz"],
+["O farol alto deve ser substituído pelo baixo em qual situação?", "Ao cruzar com outro veículo ou seguir atrás dele, para não ofuscar", "Nunca", "Apenas em via local", "Apenas quando houver pedestre"],
+["O pisca-alerta deve ser usado em qual situação?", "Em imobilização ou situação de emergência", "Para estacionar em local proibido", "Para indicar conversão", "Para trafegar em congestionamento"],
+["A buzina deve ser usada de que forma?", "Em toque breve, como advertência necessária", "De forma prolongada e insistente", "Para cumprimentar conhecidos", "Para apressar o veículo da frente no semáforo"],
+["É proibido usar buzina em qual horário, nas áreas urbanas, salvo exceções previstas?", "Entre 22h e 6h", "Entre 12h e 14h", "Entre 6h e 8h", "Durante todo o dia"],
+["Luz de posição (lanterna) deve ser usada quando o veículo estiver parado para embarque à noite, em qual situação?", "Em local permitido, para tornar o veículo visível", "Nunca", "Apenas em rodovia", "Apenas com motor desligado em local proibido"],
+["Motocicleta deve circular com farol aceso em qual período?", "Durante o dia e a noite", "Apenas à noite", "Apenas em rodovia", "Apenas sob chuva"],
+["Usar luz alta em via provida de iluminação pública é o quê?", "Infração de trânsito", "Obrigatório", "Permitido sempre", "Recomendado para enxergar melhor"],
+["Quais são requisitos para habilitar-se a conduzir veículo automotor?", "Ser penalmente imputável, saber ler e escrever e possuir documento de identidade", "Ter concluído ensino superior", "Possuir veículo próprio", "Ter 21 anos para qualquer categoria"],
+["Qual é a validade da CNH para condutor com até 49 anos de idade?", "10 anos", "5 anos", "3 anos", "15 anos"],
+["Qual é a validade da CNH para condutor de 50 a 69 anos de idade?", "5 anos", "10 anos", "3 anos", "7 anos"],
+["Qual é a validade da CNH para condutor com 70 anos ou mais?", "3 anos", "5 anos", "10 anos", "1 ano"],
+["O exame de aptidão física e mental é exigido em quais momentos?", "Na primeira habilitação, renovação, adição ou mudança de categoria", "Apenas na primeira habilitação", "Somente após acidente", "Nunca para categoria B"],
+["A avaliação psicológica é exigida, em regra, em qual situação?", "Na primeira habilitação e para quem exerce atividade remunerada ao volante", "Em toda renovação de qualquer condutor", "Apenas para categoria A", "Somente após suspensão"],
+["Condutores das categorias C, D e E devem submeter-se a qual exame periódico?", "Exame toxicológico", "Exame de vista apenas", "Teste de direção defensiva prático anual", "Exame psicotécnico mensal"],
+["Quem exerce atividade remunerada ao volante deve ter qual observação na CNH?", "Exerce atividade remunerada (EAR)", "Categoria especial profissional", "Autorização para dirigir à noite", "Isenção de pontos"],
+["Dirigir com CNH vencida há mais de 30 dias é infração de qual natureza?", "Gravíssima", "Leve", "Média", "Grave"],
+["Para adicionar a categoria A à CNH de categoria B, o condutor deve fazer o quê?", "Cumprir exames e provas exigidos para a nova categoria", "Apenas pagar taxa", "Aguardar 5 anos", "Refazer a categoria B"],
+["Quais itens são equipamentos obrigatórios de segurança em automóvel de passeio?", "Triângulo de sinalização, estepe, macaco e chave de roda", "Extintor, corda e galão de combustível", "Colete refletivo e capacete", "Correntes para neve e pá"],
+["O extintor de incêndio é obrigatório em automóvel de passeio atualmente?", "Não é obrigatório para automóvel de passeio", "Sim, com validade anual", "Sim, apenas em rodovia", "Sim, dois extintores"],
+["O cinto de segurança deve estar disponível para quais ocupantes?", "Para todos os ocupantes do veículo", "Apenas para o condutor", "Apenas para os bancos dianteiros", "Apenas em veículos novos"],
+["Veículos novos devem sair de fábrica com quais itens de segurança, entre outros?", "Airbag frontal e freios ABS", "Extintor e grade de proteção", "Teto solar e piloto automático", "Sensor de estacionamento e câmera de ré"],
+["A placa de identificação do veículo deve estar como?", "Legível, sem encobrimento e no padrão regulamentar", "Coberta para evitar multas", "Apenas na traseira em qualquer veículo", "Escrita à mão se a original cair"],
+["Pneus em mau estado, sem condições mínimas de segurança, caracterizam o quê?", "Infração e risco à segurança, podendo o veículo ser retido", "Situação permitida se for trajeto curto", "Apenas recomendação de troca", "Infração leve sem retenção em qualquer caso"],
+["O encosto de cabeça tem qual função principal?", "Proteger a região cervical em colisões, especialmente traseiras", "Apenas conforto em viagens longas", "Apoiar objetos", "Substituir o cinto de segurança"],
+["Alterar características do veículo sem autorização do órgão de trânsito é o quê?", "Proibido e passível de autuação", "Permitido se for apenas estética", "Permitido com nota fiscal da peça", "Permitido para veículos antigos"],
+["O veículo deve ser submetido a inspeção de segurança quando?", "Quando exigido pela regulamentação ou após reparo de veículo sinistrado, entre outras hipóteses", "Nunca", "Apenas ao ser vendido para outro país", "Somente a cada 20 anos"],
+["Espelhos retrovisores têm qual função e exigência?", "Permitir visão traseira e lateral, devendo estar em bom estado", "São itens apenas estéticos", "Podem ser removidos em cidade", "Substituem a sinalização de mudança de faixa"],
+["Ao seguir outro veículo, qual conduta mantém margem para imprevistos?", "Manter distância que permita parar sem colidir se ele frear bruscamente", "Aproximar-se para enxergar melhor a placa traseira dele", "Manter sempre um metro de distância em qualquer velocidade", "Encostar quando o trânsito estiver fluindo bem"],
+["A distância de reação corresponde ao trecho percorrido entre o quê?", "Perceber o perigo e começar efetivamente a frear", "Ligar o veículo e atingir a velocidade da via", "Frear totalmente e desligar o motor", "Ver o semáforo verde e cruzar o cruzamento"],
+["Por que a distância de frenagem aumenta muito quando a velocidade dobra?", "Porque a energia do veículo cresce de forma acentuada com a velocidade", "Porque o pedal fica automaticamente mais duro", "Porque os pneus perdem toda a aderência acima de certo limite", "Porque o motor passa a empurrar o veículo para frente"],
+["Em pista molhada, como deve ficar a distância do veículo à frente?", "Maior que em pista seca, pois a frenagem fica mais longa", "Igual, porque o asfalto molhado não altera a parada", "Menor, para aproveitar o vácuo do veículo da frente", "Igual à largura do próprio veículo"],
+["Um condutor cansado tende a ter maior distância de reação porque ele:", "Demora mais para perceber o perigo e responder", "Freia sempre com força excessiva", "Enxerga mais longe que o normal", "Mantém os reflexos inalterados"],
+["Ao perceber que o veículo de trás está muito colado, a atitude defensiva é:", "Aumentar sua distância da frente e facilitar a ultrapassagem quando seguro", "Frear de repente para assustar o outro condutor", "Acelerar acima do limite para se afastar", "Mudar de faixa sem sinalizar"],
+["Qual referência simples ajuda a conferir a distância de seguimento em rodovia?", "Contar o tempo entre o veículo da frente e o seu passar pelo mesmo ponto fixo", "Medir a distância pela sombra dos veículos", "Usar apenas o tamanho aparente da placa da frente", "Contar quantos veículos cabem entre os dois"],
+["Se um veículo entra bruscamente na sua frente e reduz seu espaço, você deve:", "Tirar o pé do acelerador e restabelecer distância segura", "Colar na traseira dele para recuperar sua posição", "Frear e buzinar continuamente até ele sair", "Ultrapassar imediatamente pela direita"],
+["Em descida longa, a distância de parada tende a ser:", "Maior, porque a gravidade continua empurrando o veículo", "Menor, porque o veículo desce mais leve", "Igual à de uma subida íngreme", "Independente da inclinação da via"],
+["Pneus gastos afetam a distância de frenagem principalmente porque:", "Reduzem a aderência com o pavimento", "Deixam o veículo mais silencioso", "Aumentam a potência do motor", "Melhoram a resposta da direção"],
+["Ao se aproximar de um cruzamento com visão obstruída, o condutor defensivo deve:", "Reduzir a velocidade e estar pronto para parar", "Manter a velocidade se tiver preferência", "Buzinar e atravessar sem reduzir", "Acelerar para sair logo da área de risco"],
+["Ao começar a chover após período seco, a pista fica especialmente escorregadia porque:", "Água mistura-se a óleo e sujeira acumulados no asfalto", "A chuva endurece imediatamente os pneus", "O asfalto absorve toda a água nos primeiros minutos", "Os freios passam a funcionar melhor"],
+["Diante de aquaplanagem, a primeira atitude correta é:", "Tirar o pé do acelerador e manter o volante firme sem frear bruscamente", "Frear com força máxima e girar o volante", "Acelerar para atravessar a poça mais rápido", "Puxar o freio de estacionamento"],
+["Para reduzir o risco de aquaplanagem em chuva forte, deve-se:", "Reduzir a velocidade e evitar poças e sulcos com água", "Aumentar a velocidade para o pneu cortar a água", "Usar pneus mais lisos para escoar melhor", "Dirigir sobre as faixas pintadas"],
+["Em neblina densa, o uso correto das luzes é:", "Farol baixo, e farol de neblina se houver, sem farol alto", "Farol alto para atravessar a neblina", "Somente luz de posição em rodovia", "Pisca-alerta ligado durante todo o trajeto em movimento"],
+["Por que o farol alto prejudica a visão na neblina?", "A luz reflete nas gotículas e cria uma cortina branca", "Ele consome a bateria em poucos minutos", "Ele apaga automaticamente as luzes traseiras", "Ele reduz a potência do motor"],
+["Em chuva intensa com visibilidade muito baixa, a conduta mais segura pode ser:", "Procurar local seguro fora da pista e aguardar melhorar", "Parar sobre a faixa de rolamento com pisca-alerta", "Continuar na mesma velocidade seguindo as luzes da frente bem de perto", "Dirigir pelo acostamento em alta velocidade"],
+["À noite, ao cruzar com veículo em sentido contrário, deve-se:", "Baixar o farol e olhar para a borda direita da pista", "Manter farol alto para enxergar melhor", "Olhar diretamente para os faróis do outro", "Apagar os faróis momentaneamente"],
+["Dirigir à noite exige redução de velocidade porque:", "O campo visual e o tempo para reconhecer perigos diminuem", "O motor rende menos no escuro", "Os pneus esfriam e perdem aderência total", "As placas deixam de valer à noite"],
+["Com para-brisa embaçado em dia chuvoso, o condutor deve:", "Usar desembaçador e ar-condicionado para recuperar a visão", "Abrir totalmente os vidros e acelerar", "Limpar o vidro com a mão enquanto dirige em velocidade", "Desligar os limpadores para economizar"],
+["Ao passar por trecho alagado desconhecido, o risco principal é:", "Não saber a profundidade nem o que há sob a água", "Molhar apenas a pintura do veículo", "Gastar mais combustível que o normal", "Perder o sinal do rádio"],
+["Depois de atravessar água acumulada, é prudente:", "Testar os freios com toques leves em local seguro", "Acelerar forte para secar o motor", "Frear bruscamente na primeira curva", "Desligar o veículo imediatamente"],
+["Antes de uma curva fechada, a velocidade deve ser reduzida:", "Antes de entrar nela, ainda em trecho reto", "No meio da curva, freando forte", "Somente depois de sair da curva", "Apenas se houver outro veículo atrás"],
+["Numa curva, frear bruscamente pode provocar:", "Perda de aderência e saída da trajetória", "Melhor controle da direção", "Aumento automático da estabilidade", "Redução do risco de derrapagem"],
+["Em curva para a esquerda em pista simples, posicionar-se muito junto ao centro da via aumenta o risco de:", "Colisão frontal com veículo que venha em sentido contrário", "Aquaplanagem em pista seca", "Falha do cinto de segurança", "Superaquecimento dos pneus traseiros"],
+["Numa descida longa e íngreme, para não superaquecer os freios deve-se:", "Usar marcha reduzida e freio motor", "Descer em ponto morto usando só o freio de serviço", "Manter o pé leve no freio durante toda a descida", "Desligar o motor para economizar"],
+["Se os freios começarem a perder eficiência numa descida, o condutor deve:", "Reduzir marcha, buscar área segura e parar para resfriar o sistema", "Continuar descendo mais rápido para acabar logo", "Bombear o acelerador repetidamente", "Puxar o freio de estacionamento de uma vez em alta velocidade"],
+["Em curva molhada, a atitude defensiva é:", "Entrar mais devagar e evitar movimentos bruscos no volante", "Acelerar no meio para firmar o veículo", "Cortar a curva pela contramão se não vier ninguém", "Frear forte ao perceber a curva"],
+["Uma placa de curva acentuada à frente indica que o condutor deve:", "Reduzir a velocidade com antecedência", "Manter a velocidade se conhecer a estrada", "Ultrapassar antes da curva a qualquer custo", "Ligar o pisca-alerta e parar"],
+["Ao descer serra atrás de caminhão lento, deve-se:", "Manter distância e aguardar local seguro para ultrapassar", "Colar na traseira para aproveitar a descida", "Ultrapassar em curva sem visão", "Descer pelo acostamento"],
+["Se o veículo começar a sair de frente numa curva, a correção segura geralmente é:", "Aliviar o acelerador e direcionar suavemente para onde se quer ir", "Girar o volante ao máximo no sentido contrário de uma vez", "Frear com força total e fechar os olhos", "Acelerar para recuperar aderência dianteira"],
+["Em estrada de terra com curva e poeira, o condutor deve:", "Reduzir a velocidade e aumentar a distância de quem vai à frente", "Aproximar-se para não perder o veículo da frente de vista", "Usar farol alto durante o dia para cortar a poeira", "Ultrapassar sem enxergar a pista contrária"],
+["Antes de ultrapassar, o condutor deve verificar principalmente:", "Se há espaço, visibilidade e tempo suficientes para completar e retornar", "Apenas se o veículo da frente é mais lento", "Se há acostamento para fugir em caso de erro", "Se o passageiro concorda com a manobra"],
+["Ultrapassar em subida sem visão do topo é perigoso porque:", "Pode surgir veículo em sentido contrário sem tempo de retorno", "O motor perde força apenas na contramão", "A pista fica mais estreita no topo sempre", "O cinto de segurança deixa de funcionar"],
+["Ao ser ultrapassado, a conduta correta é:", "Manter trajetória e velocidade, facilitando a manobra do outro", "Acelerar para não deixar o outro passar", "Fechar a passagem deslocando-se para a esquerda", "Frear bruscamente sem motivo"],
+["Depois de ultrapassar, só se deve voltar à faixa original quando:", "Houver distância segura do veículo ultrapassado, visível no retrovisor", "A frente do seu veículo passar a frente do outro", "O outro condutor buzinar", "Passar um segundo da manobra"],
+["Ultrapassar pela direita só é aceitável quando:", "O veículo da frente sinaliza e aguarda para virar à esquerda, com segurança", "Há pressa e a faixa da direita está livre", "O veículo da frente está no limite da via", "Não há fiscalização no local"],
+["Em pista simples, ultrapassar fila de veículos de uma só vez aumenta o risco porque:", "Prolonga o tempo na contramão e pode faltar espaço de retorno", "Consome menos combustível", "Melhora a visão do condutor", "Evita qualquer colisão traseira"],
+["Ao ultrapassar ciclista, o condutor deve:", "Reduzir, sinalizar e deixar distância lateral segura", "Passar bem perto para não invadir a outra faixa", "Buzinar forte ao lado dele para alertar", "Acelerar para passar o mais rápido possível colado"],
+["Se durante a ultrapassagem surgir veículo contrário, a decisão defensiva inicial é:", "Avaliar se é mais seguro retornar ou concluir, sem manobra brusca", "Fechar os olhos e acelerar ao máximo", "Jogar o veículo para o acostamento contrário", "Frear totalmente na contramão"],
+["Não se deve ultrapassar próximo a cruzamentos e faixas de pedestres porque:", "Pode haver pessoas ou veículos atravessando sem serem vistos", "A pintura da faixa danifica os pneus", "O motor perde potência nesses locais", "A ultrapassagem fica mais lenta sempre"],
+["Sinais de sono ao volante incluem:", "Bocejos, pálpebras pesadas e dificuldade de manter a faixa", "Maior atenção às placas", "Reflexos mais rápidos que o normal", "Vontade de reduzir a velocidade espontaneamente"],
+["Diante de sonolência em viagem, a medida realmente eficaz é:", "Parar em local seguro e dormir ou descansar", "Abrir a janela e aumentar o som do rádio", "Tomar café e continuar por muitas horas sem parar", "Dirigir mais rápido para chegar antes de dormir"],
+["O álcool prejudica a direção mesmo em pequenas quantidades porque:", "Reduz atenção, julgamento e tempo de reação", "Melhora a confiança e a precisão", "Afeta apenas a visão noturna", "Só faz efeito depois de uma hora"],
+["Após beber em uma festa, a escolha segura para voltar é:", "Não dirigir e usar transporte alternativo ou condutor sóbrio", "Dirigir devagar por ruas pouco movimentadas", "Esperar alguns minutos e dirigir normalmente", "Beber água e dirigir em seguida"],
+["Usar celular ao volante, mesmo por poucos segundos, é perigoso porque:", "Desvia olhos, mãos e atenção do trânsito", "Gasta a bateria do veículo", "Interfere no funcionamento dos freios", "Apaga os faróis automaticamente"],
+["Para atender uma ligação urgente dirigindo, o condutor deve:", "Parar em local seguro antes de manusear o aparelho", "Segurar o celular com o ombro e continuar", "Ler a mensagem em semáforo fechado em movimento lento", "Usar o celular apenas em retas longas"],
+["Medicamentos que causam sonolência exigem do condutor:", "Ler a bula e evitar dirigir se houver esse efeito", "Dobrar a dose antes de viajar", "Dirigir apenas à noite", "Compensar com café e velocidade maior"],
+["Fadiga acumulada em viagem longa deve ser prevenida com:", "Pausas regulares, hidratação e sono adequado antes de partir", "Refeições muito pesadas imediatamente antes de dirigir", "Dirigir a madrugada toda para evitar trânsito", "Evitar paradas para não perder tempo"],
+["Um passageiro percebe que o condutor está cochilando; a atitude correta é:", "Alertá-lo e insistir para parar em local seguro", "Segurar o volante por ele em velocidade", "Deixar que ele descanse dirigindo em reta", "Aumentar o volume do rádio e seguir viagem"],
+["Emocionalmente abalado após uma discussão, o condutor defensivo deve:", "Aguardar se acalmar antes de dirigir", "Dirigir rápido para espairecer", "Descontar a irritação buzinando e fechando outros", "Usar o celular para continuar a discussão"],
+["Ao aproximar-se de faixa de pedestres com pessoa aguardando para atravessar, deve-se:", "Reduzir e parar para permitir a travessia com segurança", "Buzinar para a pessoa desistir", "Acelerar para passar antes dela", "Desviar pela contramão sem reduzir"],
+["Crianças perto da via exigem atenção redobrada porque:", "Podem atravessar de forma imprevisível", "Sempre olham para os dois lados", "Conhecem todas as regras de trânsito", "Nunca correm atrás de objetos"],
+["Ao sair de garagem cruzando calçada, o condutor deve:", "Parar antes da calçada e verificar pedestres nos dois sentidos", "Sair rápido para não bloquear a rua", "Buzinar continuamente e avançar sem olhar", "Confiar apenas no sensor de ré"],
+["Perto de escola em horário de entrada e saída, a conduta defensiva é:", "Reduzir bem a velocidade e redobrar a atenção", "Manter a velocidade normal da via", "Ultrapassar veículos parados sem verificar", "Usar farol alto para ser visto"],
+["Um pedestre idoso atravessa lentamente fora da faixa; o condutor deve:", "Reduzir ou parar e aguardar com paciência", "Buzinar e passar bem perto para apressá-lo", "Desviar bruscamente para a contramão", "Acelerar para passar antes dele"],
+["Ao abrir a porta do veículo estacionado na rua, deve-se antes:", "Verificar retrovisor e olhar se vem ciclista ou veículo", "Abrir totalmente de uma vez", "Buzinar de dentro do carro", "Confiar que ciclistas desviarão"],
+["Ciclista em via sem ciclovia deve ser tratado pelo condutor como:", "Usuário vulnerável que precisa de espaço e previsibilidade", "Obstáculo que deve sair imediatamente da pista", "Veículo lento que pode ser pressionado pela buzina", "Alguém sem direito de circular"],
+["Ao virar à direita onde há ciclovia, o condutor deve:", "Verificar ciclistas que seguem reto antes de cruzar a ciclovia", "Virar rápido para não bloquear o trânsito", "Buzinar e avançar sobre a ciclovia", "Ignorar ciclistas vindos por trás"],
+["Motociclista entre faixas em trânsito lento exige do condutor:", "Evitar mudanças bruscas de faixa e conferir retrovisores e ponto cego", "Fechar o espaço para impedir sua passagem", "Abrir a porta para sinalizar", "Mudar de faixa só com a seta, sem olhar"],
+["Ponto cego do veículo é a área que:", "Não aparece nos retrovisores e exige olhar por cima do ombro", "Fica atrás do para-brisa apenas à noite", "Só existe em caminhões", "É coberta totalmente pela câmera de ré em qualquer situação"],
+["Ao mudar de faixa, a sequência segura é:", "Retrovisores, seta, conferir ponto cego e manobrar suavemente", "Seta e manobra imediata sem olhar", "Manobrar e depois sinalizar", "Buzinar e mudar de faixa rapidamente"],
+["Pessoa com deficiência atravessando a via requer do condutor:", "Paciência, redução de velocidade e espaço para concluir a travessia", "Buzina para indicar pressa", "Ultrapassagem pela contramão sem parar", "Aceleração para liberar a via"],
+["Ao avistar animal solto próximo à rodovia, deve-se:", "Reduzir a velocidade com antecedência e manter atenção a outros animais", "Acelerar para passar antes que ele atravesse", "Buzinar continuamente e manter a velocidade", "Desviar bruscamente para a contramão"],
+["Se um animal atravessar de repente à frente, a reação mais segura geralmente é:", "Frear de forma controlada mantendo a trajetória, se possível", "Girar o volante ao máximo para o acostamento em alta velocidade", "Acelerar para evitar o impacto", "Fechar os olhos e soltar o volante"],
+["Placa de animais silvestres na via indica:", "Reduzir a velocidade e vigiar as margens, sobretudo ao amanhecer e entardecer", "Que é permitido alimentar animais na pista", "Que animais só aparecem de dia", "Que a via está interditada"],
+["Transportar animal de estimação solto no colo do condutor é perigoso porque:", "Ele pode distrair e interferir nos comandos", "Melhora a atenção do condutor", "Substitui o cinto de segurança", "Reduz o consumo de combustível"],
+["Ao encontrar rebanho sendo conduzido na via, o condutor deve:", "Reduzir, aguardar orientação e passar devagar quando seguro", "Buzinar forte para espantar os animais", "Forçar passagem pelo meio do rebanho", "Ultrapassar pela contramão em velocidade"],
+["Animal morto sobre a pista deve ser tratado como:", "Obstáculo a evitar com manobra suave e sinalização aos de trás", "Algo que pode ser atropelado sem risco em qualquer velocidade", "Motivo para parar sobre a faixa sem sinalizar", "Sinal para acelerar e sair do local"],
+["A calibragem dos pneus deve ser verificada:", "Regularmente, com pneus frios e conforme recomendação do fabricante", "Apenas quando o pneu murchar totalmente", "Somente antes de vender o veículo", "Sempre acima do máximo para economizar"],
+["Pneu com bolha na lateral indica:", "Dano estrutural e necessidade de substituição imediata", "Maior aderência em curvas", "Que ele está bem calibrado", "Que pode rodar até gastar a banda"],
+["Rodízio e alinhamento dos pneus servem para:", "Desgaste mais uniforme e melhor estabilidade", "Aumentar a velocidade máxima permitida", "Dispensar a calibragem", "Evitar o uso do estepe"],
+["Se um pneu estourar em velocidade, o condutor deve:", "Segurar firme o volante, aliviar o acelerador e parar em local seguro", "Frear bruscamente e girar o volante", "Acelerar para manter o controle", "Puxar o freio de estacionamento imediatamente"],
+["Freio com pedal muito baixo ou esponjoso sugere:", "Problema no sistema que exige revisão antes de seguir viagem", "Funcionamento normal em qualquer veículo", "Que os pneus estão novos", "Que basta acelerar mais nas descidas"],
+["Luz de advertência dos freios acesa no painel significa:", "Verificar o sistema e não ignorar o alerta", "Que o freio está mais potente", "Apenas que o farol está ligado", "Que o veículo deve acelerar para apagar a luz"],
+["Antes de viagem longa, a verificação defensiva inclui:", "Pneus, freios, luzes, fluidos e limpadores", "Apenas o nível de combustível", "Somente a limpeza externa", "Apenas o som e o ar-condicionado"],
+["O cinto de segurança deve ser usado:", "Por todos os ocupantes, inclusive no banco traseiro", "Apenas pelo condutor em rodovia", "Somente em viagens longas", "Apenas quando há fiscalização"],
+["Cinto mal posicionado sobre a barriga ou sob o braço:", "Reduz a proteção e pode causar lesões em colisão", "Protege igual ao uso correto", "É recomendado para gestantes e crianças", "Melhora o funcionamento do airbag"],
+["O airbag funciona como complemento porque:", "Ele não substitui o cinto, que mantém o ocupante na posição adequada", "Ele dispensa qualquer outro equipamento", "Ele protege mesmo com ocupante solto no veículo", "Ele só funciona com o veículo parado"],
+["Crianças devem ser transportadas:", "Em dispositivo adequado à idade, peso e altura, corretamente instalado", "No colo de adulto com cinto compartilhado", "Soltas no banco traseiro em trajetos curtos", "No banco dianteiro sem restrição"],
+["Capacete de motociclista deve estar:", "Adequado ao tamanho, bem afivelado e em bom estado", "Solto para ser retirado rapidamente em movimento", "Apenas apoiado na cabeça na cidade", "Sem viseira em qualquer situação de poeira e chuva"],
+["Para o passageiro da motocicleta, o equipamento essencial é:", "Capacete afivelado e vestimenta que proteja o corpo", "Apenas segurar firme no condutor", "Usar chinelo para apoiar melhor os pés", "Dispensar capacete em trajetos curtos"],
+["Apoio de cabeça bem ajustado ajuda a reduzir:", "Lesões no pescoço em colisão traseira", "O consumo de combustível", "O desgaste dos pneus", "A distância de frenagem"],
+["Objetos soltos dentro do veículo em uma colisão podem:", "Ser arremessados e ferir os ocupantes", "Permanecer sempre no mesmo lugar", "Proteger os passageiros como airbag", "Reduzir a força do impacto"],
+["Condução econômica e segura inclui:", "Antecipar o trânsito e evitar acelerações e frenagens bruscas", "Acelerar forte e frear tarde em cada semáforo", "Andar em ponto morto em descidas longas", "Manter velocidade acima do limite para chegar antes"],
+["Manter velocidade constante e adequada à via ajuda a:", "Economizar combustível e reduzir riscos", "Aumentar o desgaste dos freios", "Dispensar atenção ao trânsito", "Evitar qualquer imprevisto"],
+["Pneus com calibragem abaixo do recomendado tendem a:", "Aumentar consumo e desgaste, além de prejudicar a estabilidade", "Melhorar a frenagem em pista seca", "Reduzir o risco de aquaplanagem", "Proteger as rodas de impactos"],
+["Excesso de peso desnecessário no veículo:", "Aumenta consumo e distância de frenagem", "Melhora a estabilidade em curvas", "Reduz o desgaste dos pneus", "Diminui a necessidade de manutenção"],
+["Planejar rota e horário de saída contribui para a segurança porque:", "Reduz pressa, estresse e manobras arriscadas", "Autoriza exceder limites para cumprir o plano", "Dispensa verificar o veículo", "Elimina o trânsito"],
+["Usar ar-condicionado de forma moderada e vidros fechados em rodovia pode:", "Ser mais eficiente que vidros totalmente abertos em alta velocidade", "Aumentar sempre o consumo mais que qualquer outra condição", "Substituir a manutenção do motor", "Dispensar o cinto de segurança"],
+["Trocar de marcha no momento adequado e sem forçar o motor ajuda a:", "Economizar combustível e preservar o veículo", "Aumentar a velocidade em curvas fechadas", "Evitar o uso dos freios em descidas íngremes sempre", "Dispensar a distância de seguimento"],
+["Em cruzamento urbano sem sinalização, a atitude defensiva é:", "Reduzir, olhar para todos os lados e só avançar com segurança", "Avançar rápido confiando na preferência", "Buzinar e atravessar sem olhar", "Parar sobre a faixa de pedestres"],
+["Veículo estacionado com porta prestes a abrir exige do condutor que passa:", "Reduzir e deixar espaço lateral quando possível", "Passar colado para não invadir a outra faixa", "Acelerar para passar antes da abertura", "Buzinar continuamente ao lado dele"],
+["Ônibus parado em ponto pode esconder:", "Pedestres atravessando à frente dele", "Apenas a calçada", "Somente veículos estacionados", "Nenhum risco adicional"],
+["Ao aproximar-se de semáforo que acabou de ficar verde, deve-se:", "Verificar se algum veículo ainda cruza antes de arrancar", "Arrancar imediatamente sem olhar", "Acelerar ao máximo para aproveitar o verde", "Buzinar para os da frente saírem"],
+["Em rodovia, parar no acostamento só deve ocorrer:", "Em emergência, sinalizando e afastando ocupantes da pista", "Para descansar sobre a faixa de rolamento", "Para fazer ultrapassagem pela direita", "Para atender celular sem sair da faixa"],
+["Ao perceber veículo em sentido contrário invadindo sua faixa, deve-se:", "Reduzir, sinalizar e buscar espaço seguro de fuga sem manobra brusca", "Acelerar em direção a ele para forçá-lo a voltar", "Fechar os olhos e manter a velocidade", "Jogar o veículo contra o guard-rail em alta velocidade"],
+["Trabalhadores em obra na via exigem:", "Redução de velocidade e atenção à sinalização temporária", "Velocidade normal se a pista estiver livre", "Ultrapassagem pelo acostamento", "Buzina constante para alertá-los"],
+["Em trânsito urbano intenso, trocar de faixa repetidamente para ganhar poucos metros:", "Aumenta risco e estresse sem ganho relevante", "Melhora a segurança de todos", "É recomendado para economizar combustível", "Dispensa o uso da seta"],
+["Ao sair de rodovia por alça de acesso, deve-se:", "Reduzir gradualmente já na faixa de desaceleração", "Frear bruscamente ainda na faixa principal sem necessidade", "Entrar na alça em velocidade de rodovia até o fim", "Parar na faixa principal para esperar espaço"],
+["Caminhão em curva pode invadir parte da faixa ao lado porque:", "Seu eixo traseiro descreve trajetória mais fechada que a cabine", "O condutor sempre dorme em curvas", "Os pneus dianteiros não esterçam", "A carga empurra a cabine para fora sempre"],
+["Ao seguir caminhão, manter maior distância ajuda também a:", "Enxergar placas e o trânsito à frente dele", "Economizar combustível colando na traseira", "Evitar o uso dos faróis", "Ultrapassar sem sinalizar"],
+["Não se deve permanecer ao lado de caminhão em seu ponto cego porque:", "O condutor pode não ver seu veículo ao mudar de faixa", "Caminhões não mudam de faixa", "O ponto cego só existe à noite", "A buzina sempre resolve a situação"],
+["Ultrapassar veículo longo exige:", "Mais tempo e espaço livre na contramão que ultrapassar um carro", "Menos distância que ultrapassar uma motocicleta", "Apenas acelerar sem verificar o retorno", "Ficar ao lado dele até a próxima curva"],
+["Carga mal acondicionada em caminhão à frente representa risco de:", "Queda de objetos sobre a pista e sobre seu veículo", "Apenas multa para o outro condutor", "Melhor visibilidade para quem segue", "Redução da distância de frenagem de quem segue"],
+["Ao presenciar um acidente, qual é a primeira providência para proteger o local antes de socorrer as vítimas?", "Sinalizar a área e afastar o tráfego do ponto do acidente", "Retirar imediatamente todos os ocupantes dos veículos", "Fotografar os veículos para registrar os danos", "Mover os veículos para o acostamento sem sinalizar"],
+["O que o condutor deve acionar logo ao parar para ajudar em um acidente?", "O pisca-alerta do próprio veículo", "A buzina de forma contínua", "O farol alto voltado para as vítimas", "O alarme sonoro do veículo"],
+["Para pedir socorro médico de urgência em um acidente de trânsito, qual número deve ser acionado?", "192, do SAMU", "190, da polícia", "193, dos bombeiros", "199, da defesa civil"],
+["Em um acidente com vítima presa nas ferragens e risco de incêndio, qual serviço deve ser chamado?", "193, do Corpo de Bombeiros", "192, apenas para registrar a ocorrência", "190, somente para multar os condutores", "156, da prefeitura do município"],
+["Quando há crime, violência ou necessidade de policiamento no local do acidente, qual número deve ser acionado?", "190, da Polícia Militar", "192, do SAMU", "193, do Corpo de Bombeiros", "0800, da concessionária da rodovia"],
+["Ao ligar para o serviço de emergência, qual informação é essencial fornecer primeiro?", "O local exato do acidente, com ponto de referência", "A marca e o ano dos veículos envolvidos", "O nome completo de todos os curiosos presentes", "A opinião sobre quem causou o acidente"],
+["Durante a ligação para o 192, qual conduta ajuda o atendimento?", "Responder às perguntas do atendente e só desligar quando autorizado", "Desligar assim que disser que houve um acidente", "Falar ao mesmo tempo que outras pessoas ao redor", "Omitir que há vítimas presas ou sangrando"],
+["Antes de se aproximar de uma vítima, o que o socorrista leigo deve avaliar?", "Se o local é seguro para ele e para a vítima", "Se a vítima possui plano de saúde", "Se o veículo da vítima tem seguro", "Se há câmeras filmando o acidente"],
+["Como verificar se uma vítima aparentemente imóvel está consciente?", "Chamá-la em voz alta e tocar levemente seus ombros", "Sacudir fortemente seu pescoço", "Jogar água fria em seu rosto", "Dar tapas fortes em suas bochechas"],
+["Como um leigo pode perceber se a vítima inconsciente está respirando normalmente?", "Observando se o peito sobe e desce de forma regular", "Contando apenas os batimentos no pulso", "Verificando se os olhos estão abertos", "Ouvindo se ela consegue falar frases completas"],
+["Uma vítima inconsciente, respirando e sem suspeita de lesão na coluna deve ser colocada em qual posição enquanto aguarda socorro?", "Deitada de lado, em posição lateral de segurança", "Sentada, com a cabeça inclinada para trás", "De barriga para baixo, com o rosto no chão", "Em pé, apoiada por duas pessoas"],
+["Quais sinais indicam possível parada cardiorrespiratória em um adulto?", "Não responde a chamados e não respira normalmente", "Está consciente, mas reclama de dor no braço", "Respira rápido e conversa com dificuldade", "Apresenta apenas um corte superficial na perna"],
+["Em uma parada cardiorrespiratória, onde devem ser feitas as compressões torácicas em um adulto?", "No centro do peito, sobre o osso esterno", "Sobre o abdômen, abaixo do umbigo", "Do lado esquerdo, sobre as costelas inferiores", "Na parte superior das costas"],
+["Qual é o ritmo recomendado para as compressões torácicas na RCP de um adulto?", "Entre 100 e 120 compressões por minuto", "Cerca de 40 compressões por minuto", "Cerca de 60 compressões por minuto", "Mais de 180 compressões por minuto"],
+["Qual deve ser, aproximadamente, a profundidade das compressões no peito de um adulto durante a RCP?", "De 5 a 6 centímetros", "De 1 a 2 centímetros", "De 10 a 12 centímetros", "Apenas o suficiente para tocar a pele"],
+["Durante a RCP, o que deve ser evitado para não prejudicar a circulação da vítima?", "Interromper as compressões por pausas longas", "Manter os braços esticados ao comprimir", "Pedir que outra pessoa assuma quando houver cansaço", "Usar um desfibrilador externo automático se houver"],
+["Ao encontrar um desfibrilador externo automático (DEA) para uma vítima em parada, qual é a conduta correta?", "Ligar o aparelho e seguir suas instruções de voz", "Esperar o médico chegar antes de ligar o aparelho", "Aplicar o choque mesmo sem o aparelho analisar o ritmo", "Colocar as pás sobre a roupa grossa da vítima"],
+["Enquanto o DEA analisa o ritmo ou aplica o choque, o que todos devem fazer?", "Não tocar na vítima", "Segurar firmemente os braços da vítima", "Continuar comprimindo o peito sem pausa", "Levantar as pernas da vítima"],
+["Qual é a conduta imediata diante de um sangramento externo intenso em um braço?", "Comprimir firmemente o local com pano limpo", "Lavar o ferimento com álcool e aguardar", "Aplicar torniquete frouxo acima do cotovelo", "Elevar o braço e não tocar no ferimento"],
+["Se o pano usado para comprimir um sangramento ficar encharcado, o que deve ser feito?", "Colocar outro pano por cima, sem retirar o primeiro", "Retirar o pano para verificar se parou de sangrar", "Trocar o pano por papel higiênico seco", "Soltar a compressão por alguns minutos"],
+["O que fazer quando há um objeto cravado, como um pedaço de metal, no corpo da vítima?", "Não retirar o objeto e estabilizá-lo até o socorro chegar", "Puxar o objeto rapidamente para estancar o sangue", "Empurrar o objeto mais fundo para ele não se mover", "Girar o objeto para facilitar a remoção"],
+["Em caso de sangramento pelo nariz após uma batida leve, qual é a conduta adequada?", "Inclinar a cabeça para a frente e apertar a parte macia do nariz", "Inclinar a cabeça para trás e engolir o sangue", "Assoar o nariz com força várias vezes", "Deitar a vítima de costas sem comprimir o nariz"],
+["Diante de uma suspeita de fratura em uma perna, qual é a conduta correta do leigo?", "Imobilizar o membro na posição em que foi encontrado", "Tentar colocar o osso no lugar com as mãos", "Pedir para a vítima andar para testar a perna", "Massagear o local para diminuir a dor"],
+["Em uma fratura exposta, com osso visível, o que deve ser feito?", "Cobrir o ferimento com pano limpo, sem empurrar o osso para dentro", "Empurrar o osso de volta e fechar a pele", "Lavar o osso com água sanitária diluída", "Aplicar gelo diretamente sobre o osso exposto"],
+["Qual sinal levanta suspeita de lesão na coluna após um acidente?", "Dor no pescoço ou nas costas, formigamento ou perda de força nos membros", "Apenas um arranhão no joelho", "Fome e sede intensas", "Vontade de urinar logo após o impacto"],
+["Por que não se deve remover o capacete de um motociclista acidentado que está respirando?", "A remoção inadequada pode agravar uma possível lesão no pescoço", "O capacete impede a chegada da ambulância", "A lei proíbe qualquer pessoa de tocar no motociclista", "O capacete precisa ficar para identificar o condutor"],
+["Quando é aceitável retirar uma vítima de dentro do veículo antes da chegada do socorro?", "Quando há risco iminente, como incêndio ou explosão", "Sempre, para liberar a via mais rapidamente", "Quando a vítima reclama de dor nas costas", "Quando os curiosos pedem para ver a vítima"],
+["Qual é o primeiro cuidado com uma queimadura causada por calor?", "Resfriar o local com água corrente em temperatura ambiente", "Aplicar gelo diretamente sobre a pele queimada", "Passar manteiga ou pasta de dente na queimadura", "Estourar as bolhas para aliviar a pressão"],
+["O que não deve ser aplicado sobre uma queimadura?", "Produtos caseiros, como óleo, café ou pasta de dente", "Água corrente limpa", "Pano limpo e úmido após o resfriamento", "Cobertura leve para proteger do contato"],
+["Se a roupa estiver grudada em uma queimadura, qual é a conduta correta?", "Não arrancar a roupa grudada e aguardar o socorro", "Puxar a roupa de uma só vez", "Cortar a pele ao redor do tecido", "Molhar com álcool para soltar o tecido"],
+["Um adulto engasgado que ainda consegue tossir com força deve ser incentivado a fazer o quê?", "Continuar tossindo para expelir o objeto", "Beber um copo grande de água de uma vez", "Deitar-se de costas e ficar imóvel", "Receber tapas fortes no peito"],
+["Um adulto consciente engasgado, que não consegue falar nem respirar, necessita de qual manobra?", "Compressões abdominais, conhecidas como manobra de Heimlich", "Compressões sobre o pescoço", "Tapas na testa para deslocar o objeto", "Introdução dos dedos às cegas na garganta"],
+["Em um bebê consciente engasgado e sem tossir, qual conduta é indicada para quem foi treinado?", "Alternar golpes nas costas com compressões no peito, com o bebê apoiado", "Fazer compressões abdominais fortes como em um adulto", "Segurar o bebê pelos pés e sacudi-lo", "Oferecer água para empurrar o objeto"],
+["Se a vítima engasgada ficar inconsciente, qual é a conduta imediata?", "Acionar o 192 e iniciar as compressões torácicas", "Continuar oferecendo água pela boca", "Aguardar alguns minutos para ver se ela acorda", "Colocar a vítima sentada em uma cadeira"],
+["Quais sinais podem indicar estado de choque após um acidente?", "Palidez, suor frio, pulso rápido e sensação de fraqueza", "Pele rosada, respiração calma e fala normal", "Apenas fome e vontade de dormir", "Dor localizada apenas em um dedo"],
+["Diante de uma vítima em estado de choque, qual cuidado é adequado?", "Mantê-la aquecida e aguardar o socorro, sem oferecer líquidos", "Dar café forte para mantê-la acordada", "Fazer a vítima caminhar para ativar a circulação", "Oferecer bebida alcoólica para aquecer o corpo"],
+["Durante uma convulsão, qual é a conduta correta de quem ajuda?", "Proteger a cabeça da vítima e afastar objetos perigosos ao redor", "Segurar a língua da vítima com os dedos", "Imobilizar braços e pernas com força", "Colocar uma colher entre os dentes"],
+["O que nunca deve ser colocado na boca de uma pessoa em convulsão?", "Qualquer objeto, como pano, colher ou os próprios dedos", "Apenas alimentos sólidos", "Somente líquidos quentes", "Apenas medicamentos em comprimido"],
+["Após uma convulsão, se a vítima estiver respirando e sem suspeita de trauma na coluna, o que fazer?", "Colocá-la de lado e observar até a chegada do socorro", "Levantá-la imediatamente para caminhar", "Oferecer comida para recuperar as energias", "Deixá-la sozinha assim que parar de tremer"],
+["Uma pessoa que desmaiou, respira normalmente e não sofreu trauma deve ser colocada como?", "Deitada de costas, com as pernas levemente elevadas", "Sentada em uma cadeira alta", "Em pé, encostada em uma parede", "De bruços, com a cabeça virada para baixo"],
+["Uma vítima consciente com dor forte no peito e suor frio deve ser orientada a fazer o quê?", "Ficar em repouso e aguardar o socorro do 192", "Dirigir até o hospital mais próximo", "Caminhar rapidamente para melhorar a circulação", "Tomar qualquer medicamento de outra pessoa"],
+["Quais sinais sugerem um acidente vascular cerebral (AVC) e exigem ligação imediata para o 192?", "Boca torta, fraqueza de um lado do corpo e fala enrolada", "Dor muscular após esforço físico", "Coceira nos olhos e espirros seguidos", "Cãibra passageira na panturrilha"],
+["Em uma suspeita de AVC, qual informação é útil passar ao serviço de emergência?", "O horário em que os sintomas começaram", "O que a vítima comeu no dia anterior", "A cor da roupa da vítima", "O modelo do veículo envolvido"],
+["Se houver fumaça intensa dentro de um veículo acidentado e for seguro agir, qual é a prioridade?", "Retirar as pessoas do ambiente com fumaça para local arejado", "Abrir o porta-malas para procurar documentos", "Ligar o motor para ventilar o interior", "Permanecer dentro do veículo aguardando"],
+["Ao perceber vazamento de combustível após uma colisão, qual conduta é segura?", "Afastar as pessoas, não fumar e evitar faíscas no local", "Acender um isqueiro para enxergar o vazamento", "Tentar dar partida no veículo para sair do local", "Jogar areia quente sobre o combustível"],
+["Se um fio elétrico caído estiver sobre um veículo acidentado, o que deve ser feito?", "Não tocar no veículo e acionar o 193, mantendo distância", "Puxar o fio com um pano seco", "Abrir a porta do veículo usando luvas de tecido", "Molhar o fio para reduzir a energia"],
+["Em uma curva sem visibilidade, onde o triângulo de sinalização deve ser colocado?", "Antes da curva, em ponto visível para quem se aproxima", "Logo depois da curva, junto ao veículo acidentado", "Sobre o teto do veículo acidentado", "No meio da pista contrária, sem aviso prévio"],
+["Qual distância mínima é recomendada para o triângulo de sinalização em relação ao veículo acidentado?", "Pelo menos 30 metros, aumentando conforme a velocidade e a visibilidade", "Cerca de 2 metros, encostado no para-choque", "Exatamente 5 metros em qualquer via", "Não há necessidade de distância se houver pisca-alerta"],
+["Por que curiosos não devem se aglomerar ao redor de um acidente?", "A aglomeração atrapalha o socorro e expõe todos a novo atropelamento", "A presença de pessoas impede o uso do triângulo", "Os socorristas só atendem sem testemunhas", "A lei proíbe olhar para veículos acidentados"],
+["Como um leigo pode organizar a ajuda de outras pessoas no local do acidente?", "Delegar tarefas, como um ligar para o 192 e outro sinalizar a via", "Pedir que todos tentem mover a vítima ao mesmo tempo", "Solicitar que filmem o atendimento de perto", "Mandar todos embora sem pedir ajuda"],
+["Qual é a ordem adequada da avaliação inicial feita por um leigo?", "Segurança do local, consciência, respiração e sangramentos graves", "Documentos da vítima, seguro do veículo e depois respiração", "Fotografias, depoimentos e só então socorro", "Remoção da vítima, limpeza da via e chamada de emergência"],
+["Por que não se deve oferecer água ou comida a uma vítima grave ou inconsciente?", "Há risco de engasgo e de complicar um eventual procedimento médico", "A água diminui o efeito do pisca-alerta", "Comida interfere na sinalização da via", "A vítima pode se recusar e atrasar o socorro"],
+["Uma vítima com dor no pescoço e formigamento nas mãos após colisão deve ser mantida como?", "Imóvel, com a cabeça alinhada ao corpo, aguardando o socorro", "Sentada, girando o pescoço para testar a dor", "Deitada de bruços para descansar a coluna", "Em pé, caminhando devagar até o acostamento"],
+["Se houver amputação de um dedo em um acidente, como a parte amputada deve ser transportada?", "Envolta em pano limpo, dentro de saco plástico, com gelo ao redor sem contato direto", "Diretamente sobre gelo, sem nenhuma proteção", "Dentro de um recipiente com álcool", "Junto com ferramentas sujas do veículo"],
+["Quais sinais podem indicar hemorragia interna após uma pancada forte no abdômen?", "Palidez, fraqueza, pulso rápido e abdômen dolorido ou rígido", "Apenas um hematoma pequeno e sem dor", "Apetite aumentado logo após o acidente", "Pele quente e fala animada"],
+["Em uma queimadura por produto químico, qual é o primeiro cuidado?", "Lavar o local com água abundante e retirar a roupa contaminada com cuidado", "Aplicar outro produto químico para neutralizar", "Esfregar a pele com escova seca", "Cobrir com pomada antes de lavar"],
+["Ao improvisar uma tala para um braço com suspeita de fratura, qual cuidado é importante?", "Acolchoar a tala e não apertar a ponto de prejudicar a circulação", "Amarrar com força máxima para o braço não se mover", "Usar apenas um fio fino bem apertado", "Dobrar o braço antes de imobilizar"],
+["Em uma torção de tornozelo sem deformidade, qual cuidado inicial é adequado?", "Repouso, compressa fria e evitar apoiar o peso no pé", "Continuar caminhando para não endurecer a articulação", "Aplicar calor intenso imediatamente", "Massagear com força o local inchado"],
+["Por que uma vítima grave não deve ser transportada em carro particular sem orientação do socorro?", "O transporte inadequado pode agravar lesões, especialmente na coluna", "Carros particulares são proibidos de circular após acidentes", "A vítima pode sujar o banco do veículo", "O hospital só recebe vítimas de ambulância"],
+["Qual atitude reduz a poluição do ar causada pelo veículo?", "Manter o motor regulado e a manutenção em dia", "Retirar o catalisador para o carro andar mais", "Acelerar forte em cada saída de semáforo", "Usar combustível de procedência duvidosa"],
+["Fumaça preta saindo do escapamento geralmente indica o quê?", "Queima irregular de combustível e necessidade de manutenção", "Motor funcionando em perfeitas condições", "Uso correto do ar-condicionado", "Pneus calibrados acima do recomendado"],
+["Qual é a função do catalisador no sistema de escapamento?", "Reduzir a emissão de gases poluentes", "Aumentar o ruído do motor", "Economizar água na lavagem do carro", "Melhorar a frenagem em piso molhado"],
+["Como deve ser descartado o óleo de motor usado?", "Entregando-o em ponto de coleta ou oficina que faça a destinação correta", "Jogando-o no ralo da rua", "Despejando-o em terreno baldio", "Misturando-o ao lixo comum da casa"],
+["Qual é o destino correto de uma bateria automotiva usada?", "Devolvê-la ao revendedor ou a um ponto de coleta para reciclagem", "Jogá-la em rio ou córrego", "Enterrá-la no quintal", "Colocá-la no lixo comum sem proteção"],
+["O que deve ser feito com pneus usados que não servem mais para rodar?", "Encaminhá-los a ecopontos ou empresas de reciclagem", "Queimá-los em local aberto", "Abandoná-los em margens de rodovias", "Jogá-los em terrenos baldios"],
+["Ao lavar o veículo, qual conduta é mais responsável com o meio ambiente?", "Usar apenas a água necessária e produtos adequados, sem desperdício", "Deixar a mangueira aberta durante toda a lavagem", "Lavar o motor com solvente sobre a calçada", "Despejar a água com óleo diretamente no bueiro"],
+["Quando a buzina deve ser usada para evitar poluição sonora desnecessária?", "Apenas como advertência necessária, com toque breve", "Sempre que o trânsito estiver lento", "Para cumprimentar conhecidos na rua", "De forma contínua em engarrafamentos"],
+["Circular com escapamento sem silenciador ou com defeito causa principalmente qual problema?", "Poluição sonora e incômodo à vizinhança", "Melhora da qualidade do ar", "Redução do consumo de combustível", "Aumento da segurança dos pedestres"],
+["Por que o transporte coletivo contribui para a qualidade do ar nas cidades?", "Transporta muitas pessoas com menos veículos circulando", "Elimina totalmente a necessidade de ruas", "Dispensa a manutenção dos ônibus", "Impede qualquer emissão de poluentes"],
+["Para trajetos curtos, qual meio de transporte não emite poluentes pelo escapamento?", "A bicicleta", "O automóvel a gasolina", "A motocicleta de grande cilindrada", "O caminhão de entrega"],
+["A carona solidária entre colegas que fazem o mesmo trajeto contribui para quê?", "Reduzir o número de veículos, o congestionamento e as emissões", "Aumentar o consumo total de combustível", "Dispensar o uso do cinto de segurança", "Eliminar a necessidade de sinalização viária"],
+["Qual estilo de condução ajuda a economizar combustível?", "Acelerar e frear de forma suave e antecipar o trânsito", "Acelerar forte e frear bruscamente a todo momento", "Manter o motor em rotações muito altas sem necessidade", "Arrancar rápido em todos os semáforos"],
+["Pneus com calibragem correta contribuem para quê?", "Menor consumo de combustível e desgaste mais regular", "Aumento da poluição sonora", "Maior emissão de gases pelo escapamento", "Dispensa de alinhamento e balanceamento"],
+["Carregar peso desnecessário no porta-malas provoca qual efeito?", "Aumento do consumo de combustível", "Redução das emissões de poluentes", "Melhora da estabilidade em qualquer situação", "Menor desgaste dos freios"],
+["Qual uso do ar-condicionado é mais consciente do ponto de vista do consumo?", "Utilizá-lo sem exagero, apenas quando necessário", "Mantê-lo no máximo mesmo com os vidros abertos", "Ligá-lo com o carro parado por longos períodos", "Usá-lo para compensar a falta de manutenção do motor"],
+["A troca regular de filtros e velas, conforme o manual, ajuda a quê?", "Manter o consumo e as emissões sob controle", "Eliminar a necessidade de trocar o óleo", "Dispensar a calibragem dos pneus", "Aumentar o ruído do escapamento"],
+["Por que não se deve deixar o motor ligado com o veículo parado por muito tempo?", "Consome combustível e emite poluentes sem necessidade", "Descarrega apenas o pneu estepe", "Apaga automaticamente os faróis", "Prejudica somente a pintura do veículo"],
+["Planejar a rota antes de sair ajuda o meio ambiente porque permite o quê?", "Evitar trajetos mais longos e congestionamentos desnecessários", "Dirigir em velocidade maior em vias urbanas", "Dispensar o uso do cinto de segurança", "Estacionar sobre a calçada ao chegar"],
+["Usar combustível adulterado pode causar qual consequência?", "Danos ao motor e aumento da emissão de poluentes", "Melhora garantida do desempenho", "Limpeza automática do catalisador", "Redução permanente do consumo"],
+["Sobre o etanol como combustível, qual afirmação é correta?", "É um combustível de origem renovável, obtido de matéria vegetal", "É um derivado direto do petróleo", "Não produz nenhuma emissão ao ser queimado", "Dispensa qualquer manutenção do veículo"],
+["Qual afirmação sobre o veículo elétrico é correta?", "Ele não emite gases pelo escapamento durante o uso", "Ele não precisa de nenhuma fonte de energia", "Ele dispensa pneus e freios", "Ele pode circular sem placas de identificação"],
+["Jogar lixo pela janela do veículo é uma conduta que causa o quê?", "Poluição, risco a outros usuários da via e infração de trânsito", "Melhora da limpeza urbana", "Redução do risco de acidentes", "Economia de combustível comprovada"],
+["Descartar bituca de cigarro acesa pela janela do carro pode provocar o quê?", "Incêndio em vegetação seca às margens da via", "Limpeza do acostamento", "Melhora da visibilidade noturna", "Redução da poluição do ar"],
+["Ao se aproximar de uma faixa de pedestres com pessoas atravessando, o condutor deve fazer o quê?", "Parar antes da faixa e aguardar a travessia completa", "Acelerar para passar antes dos pedestres", "Buzinar para que os pedestres corram", "Desviar pela contramão sem reduzir a velocidade"],
+["Um idoso atravessa a rua lentamente à frente do veículo. Qual é a conduta cidadã?", "Aguardar com paciência, sem buzinar ou pressionar", "Buzinar repetidamente para apressá-lo", "Avançar o veículo bem próximo a ele", "Desviar sobre a calçada"],
+["Quem pode estacionar em vaga reservada para pessoa com deficiência?", "Apenas veículo com a credencial correspondente, transportando a pessoa beneficiária", "Qualquer condutor, se for por poucos minutos", "Somente veículos de grande porte", "Qualquer pessoa em horário de almoço"],
+["Para usar a vaga reservada a idosos, o que é necessário?", "Possuir e exibir a credencial de idoso no veículo", "Ter mais de 40 anos de idade", "Estacionar apenas com o pisca-alerta ligado", "Ser morador do bairro"],
+["Estacionar sobre a calçada prejudica principalmente quem?", "Pedestres, idosos e pessoas com mobilidade reduzida", "Apenas outros automóveis", "Somente os ciclistas em rodovias", "Ninguém, pois a calçada é área de estacionamento"],
+["Bloquear uma rampa de acesso na calçada com o veículo impede o quê?", "A passagem de cadeirantes e pessoas com mobilidade reduzida", "Apenas a entrada de caminhões", "O escoamento da água da chuva em qualquer situação", "A circulação de ônibus na via"],
+["Ao ultrapassar um ciclista, qual distância lateral mínima o condutor deve manter?", "Um metro e meio", "Meio metro", "Vinte centímetros", "Não é necessário manter distância"],
+["Qual conduta respeita o espaço do ciclista na cidade?", "Não invadir a ciclofaixa e aguardar momento seguro para ultrapassar", "Estacionar sobre a ciclovia por poucos minutos", "Fechar a passagem do ciclista ao virar à direita", "Buzinar bem próximo para assustá-lo"],
+["Ao passar por área escolar em horário de entrada ou saída de alunos, o condutor deve fazer o quê?", "Reduzir a velocidade e redobrar a atenção", "Manter a velocidade máxima da via sem atenção extra", "Buzinar continuamente para afastar as crianças", "Ultrapassar pela contramão para ganhar tempo"],
+["Próximo a hospitais, qual conduta demonstra cidadania?", "Evitar buzinas e ruídos desnecessários", "Testar a buzina várias vezes", "Acelerar forte para sair logo do local", "Ligar o som do veículo em volume máximo"],
+["Ao passar por uma poça d'água perto de pedestres, qual é a atitude cidadã?", "Reduzir a velocidade para não molhar as pessoas", "Acelerar para atravessar a poça rapidamente", "Desviar em direção à calçada", "Buzinar para os pedestres se afastarem"],
+["Por que não se deve estacionar em ponto de ônibus?", "Isso impede o embarque e o desembarque seguros dos passageiros", "O ponto de ônibus é área exclusiva para táxis", "Ônibus não precisam parar junto à calçada", "Estacionar ali melhora o fluxo do trânsito"],
+["Parar o veículo sobre a faixa de pedestres ou bloqueando um cruzamento causa o quê?", "Prejuízo à travessia e ao fluxo dos demais usuários da via", "Melhora da organização do trânsito", "Economia de combustível para todos", "Prioridade automática ao condutor"],
+["Ao ouvir a sirene de uma ambulância se aproximando, o condutor deve fazer o quê?", "Facilitar a passagem, deslocando-se com segurança para o lado", "Acelerar para ficar à frente da ambulância", "Parar bruscamente no meio da pista", "Ignorar a sirene e manter a posição"],
+["Seguir bem atrás de uma viatura de emergência para aproveitar a passagem aberta é uma conduta como?", "Inadequada e perigosa, pois coloca todos em risco", "Recomendada para economizar tempo", "Permitida apenas em rodovias", "Obrigatória em congestionamentos"],
+["Em um estreitamento de pista com trânsito lento, qual conduta é cidadã?", "Alternar a passagem com os veículos da outra faixa, um de cada vez", "Forçar a entrada fechando os demais veículos", "Buzinar até os outros cederem", "Subir na calçada para ultrapassar"],
+["Usar farol alto atrás de outro veículo ou em sentido contrário causa qual problema?", "Ofuscamento da visão dos outros condutores", "Melhora da visão de todos", "Economia da bateria do veículo", "Redução da poluição luminosa"],
+["Em dia de chuva forte, manter os faróis baixos acesos ajuda principalmente a quê?", "Tornar o veículo mais visível para os demais", "Secar a pista à frente do veículo", "Substituir o uso dos limpadores de para-brisa", "Aumentar a aderência dos pneus"],
+["Manter faróis, lanternas e setas funcionando é uma atitude de cidadania porque permite o quê?", "Que os outros usuários percebam o veículo e suas intenções", "Que o veículo consuma menos combustível sempre", "Que o condutor dispense o uso do cinto", "Que o trânsito flua sem sinalização"],
+["Revisar freios e pneus regularmente protege quem?", "O condutor, os passageiros e os demais usuários da via", "Apenas o proprietário do veículo", "Somente os pedestres em rodovias", "Ninguém, pois é apenas uma formalidade"],
+["Fluidos como o de freio e o do radiador, quando trocados, devem ser descartados como?", "Por meio de coleta adequada, sem despejo no solo ou no esgoto", "Diretamente no ralo da garagem", "Misturados à água da lavagem do carro", "Em terreno baldio afastado da cidade"],
+["Ao trocar o óleo em uma oficina, qual atitude é ambientalmente responsável?", "Verificar se a oficina destina corretamente o óleo usado", "Pedir o óleo usado para jogar no quintal", "Exigir que o óleo seja despejado no bueiro", "Ignorar completamente o destino do resíduo"],
+["Plantar árvores pode ajudar o ambiente urbano, mas qual afirmação é correta?", "Não substitui a manutenção do veículo nem a redução das emissões", "Autoriza retirar o catalisador do carro", "Permite descartar óleo no solo", "Dispensa o uso do transporte coletivo"],
+["Combinar caminhada, bicicleta e transporte coletivo nos deslocamentos diários contribui para quê?", "Melhor qualidade do ar e menos congestionamento", "Aumento do número de carros nas ruas", "Maior poluição sonora no bairro", "Dispensa de respeito às faixas de pedestres"],
+["Ao ver um vazamento grande de óleo na pista causado por outro veículo, qual é a conduta cidadã e segura?", "Sinalizar com segurança, se possível, e avisar o órgão de trânsito ou a polícia", "Acelerar sobre o óleo para espalhá-lo", "Parar no meio da pista sem sinalizar", "Ignorar e não avisar ninguém"],
+["Por que não se deve manter o motor ligado dentro de uma garagem fechada?", "Os gases do escapamento, como o monóxido de carbono, podem intoxicar as pessoas", "O motor consome apenas a água do radiador", "O veículo pode ficar sem freios de imediato", "Os pneus perdem a calibragem rapidamente"],
+["Manter velocidade excessiva e irregular na rodovia provoca qual efeito além do risco de acidente?", "Maior consumo de combustível e maior emissão de poluentes", "Economia garantida de combustível", "Menor desgaste dos pneus e dos freios", "Redução da poluição sonora"],
+["Qual é a função principal do motor de combustão interna de um automóvel?", "Converter a energia da queima do combustível em movimento", "Armazenar energia elétrica para alimentar os faróis", "Transmitir diretamente o movimento do volante às rodas", "Resfriar o ar que entra na cabine do veículo"],
+["No motor, qual componente se movimenta dentro do cilindro impulsionado pela expansão dos gases da combustão?", "O pistão", "O alternador", "O radiador", "O amortecedor"],
+["Qual é a função da correia dentada ou da corrente de comando do motor?", "Sincronizar o movimento do virabrequim com o comando de válvulas", "Acionar o compressor do ar-condicionado", "Ligar a bateria ao motor de partida", "Controlar a pressão dos pneus durante a rodagem"],
+["Em um motor a gasolina ou flex, qual peça produz a faísca que inflama a mistura de ar e combustível no cilindro?", "A vela de ignição", "A bobina do alternador", "A válvula termostática", "A pastilha de freio"],
+["Qual é a função do sistema de injeção eletrônica?", "Dosar e pulverizar o combustível de forma controlada para o motor", "Aumentar a pressão do óleo do motor", "Acionar os freios das rodas traseiras", "Regular a altura da suspensão do veículo"],
+["Qual é a função do radiador no sistema de arrefecimento?", "Dissipar para o ar o calor retirado do motor pelo líquido de arrefecimento", "Filtrar as impurezas do óleo lubrificante", "Gerar energia elétrica para recarregar a bateria", "Reduzir o ruído dos gases do escapamento"],
+["Para que serve a válvula termostática do motor?", "Regular a circulação do líquido de arrefecimento para manter a temperatura ideal de funcionamento", "Controlar a quantidade de combustível injetada nos cilindros", "Impedir o travamento das rodas durante uma frenagem", "Regular a pressão do ar dentro dos pneus"],
+["Em um veículo com ventoinha elétrica, quando ela normalmente entra em funcionamento?", "Quando a temperatura do líquido de arrefecimento atinge determinado limite ou o ar-condicionado é acionado", "Somente quando o veículo está parado com o motor desligado", "Sempre que o pedal da embreagem é pressionado", "Apenas quando o nível de combustível está baixo"],
+["Ao verificar o nível do líquido de arrefecimento, qual cuidado é correto?", "Verificar com o motor frio e nunca abrir a tampa do reservatório pressurizado com o motor quente", "Abrir a tampa imediatamente após desligar o motor quente para liberar a pressão", "Completar o reservatório até transbordar com o motor funcionando", "Retirar a válvula termostática antes de conferir o nível"],
+["Qual é a principal função do óleo lubrificante do motor?", "Reduzir o atrito e o desgaste entre as peças móveis internas", "Aumentar a octanagem do combustível", "Resfriar os discos de freio", "Impedir a formação de ferrugem na carroceria"],
+["Se a luz de advertência da pressão do óleo acender com o motor em funcionamento, qual deve ser a atitude do condutor?", "Parar em local seguro, desligar o motor e verificar o nível do óleo, procurando assistência se necessário", "Continuar dirigindo normalmente até a próxima revisão programada", "Acelerar o motor para aumentar a pressão do óleo", "Desligar os faróis para economizar a bateria"],
+["Por que o filtro de óleo deve ser substituído nos prazos recomendados pelo fabricante?", "Porque ele retém impurezas e, saturado, pode prejudicar a lubrificação do motor", "Porque ele controla a temperatura do líquido de arrefecimento", "Porque ele regula a pressão dos pneus", "Porque ele armazena o combustível excedente do tanque"],
+["Na vareta de medição do óleo do motor, onde o nível deve estar para ser considerado adequado?", "Entre as marcas de mínimo e máximo", "Abaixo da marca de mínimo", "Acima da marca de máximo", "Exatamente no meio da vareta, sem relação com as marcas"],
+["Como funciona, em geral, o freio de serviço acionado pelo pedal em um automóvel?", "Por um sistema hidráulico que transmite a força do pedal aos freios das rodas", "Por cabos ligados diretamente ao volante de direção", "Pela interrupção do fornecimento de combustível ao motor", "Pelo acionamento automático da embreagem"],
+["Qual é a principal função do sistema ABS durante uma frenagem de emergência?", "Evitar o travamento das rodas, ajudando o condutor a manter o controle da direção", "Reduzir a distância de frenagem em qualquer tipo de piso, sem exceção", "Acionar automaticamente o freio de estacionamento", "Desligar o motor para impedir o avanço do veículo"],
+["Um pedal de freio excessivamente macio ou esponjoso pode indicar qual problema?", "Presença de ar ou vazamento no sistema hidráulico de freios", "Excesso de calibragem nos pneus dianteiros", "Nível alto do líquido de arrefecimento", "Desgaste das palhetas do limpador de para-brisa"],
+["Qual é a função do freio de estacionamento?", "Manter o veículo imobilizado quando estacionado, atuando geralmente nas rodas traseiras", "Substituir o freio de serviço em todas as frenagens do trânsito", "Travar a direção para impedir o furto do veículo", "Bloquear o funcionamento do motor de partida"],
+["Qual sinal pode indicar desgaste excessivo das pastilhas de freio?", "Ruído metálico ao frear e redução da eficiência da frenagem", "Aumento da pressão dos pneus", "Oscilação do ponteiro do marcador de combustível", "Dificuldade para engatar a marcha ré com o veículo parado"],
+["Qual é a função dos amortecedores na suspensão do veículo?", "Controlar as oscilações das molas, mantendo o contato dos pneus com o solo", "Sustentar sozinhos todo o peso da carroceria", "Transmitir a força do motor às rodas motrizes", "Regular a temperatura do motor em subidas longas"],
+["Na suspensão, qual componente sustenta o peso do veículo e absorve as irregularidades do piso?", "A mola", "O catalisador", "A correia dentada", "O motor de partida"],
+["Qual condição indica possível problema em um amortecedor?", "Vazamento de óleo no corpo do amortecedor e instabilidade do veículo", "Pressão dos pneus dentro do recomendado pelo fabricante", "Nível do óleo do motor entre o mínimo e o máximo", "Funcionamento normal das luzes do painel"],
+["Para que serve a barra estabilizadora da suspensão?", "Reduzir a inclinação lateral da carroceria nas curvas", "Aumentar a altura livre do veículo em relação ao solo", "Ligar o pedal do freio às rodas dianteiras", "Impedir a entrada de água no tanque de combustível"],
+["Como deve ser feita a calibragem correta dos pneus?", "Com os pneus frios, usando a pressão indicada pelo fabricante do veículo", "Com os pneus bem quentes, após rodar vários quilômetros", "Usando sempre a pressão máxima gravada na lateral do pneu", "Apenas quando o pneu estiver visivelmente murcho"],
+["Rodar com os pneus abaixo da pressão recomendada pode causar qual consequência?", "Maior consumo de combustível e desgaste acentuado nas bordas da banda de rodagem", "Melhora da estabilidade em curvas fechadas", "Redução do esforço do motor em acelerações", "Aumento da vida útil dos amortecedores"],
+["O que indicam os ressaltos chamados TWI nos sulcos do pneu?", "O limite de desgaste da banda de rodagem, indicando a necessidade de substituição", "A pressão ideal de calibragem para cada roda", "A data de fabricação do pneu", "O sentido obrigatório de rodagem em piso molhado"],
+["Qual é a finalidade do alinhamento das rodas?", "Ajustar os ângulos das rodas conforme as especificações do fabricante", "Equilibrar o peso do conjunto roda e pneu", "Aumentar a pressão interna dos pneus", "Corrigir o nível do fluido de freio"],
+["Vibração no volante que aumenta com a velocidade do veículo pode estar relacionada a qual serviço?", "Balanceamento das rodas", "Troca do líquido de arrefecimento", "Regulagem do freio de estacionamento", "Substituição do filtro de combustível"],
+["Qual é a função da bateria em um automóvel?", "Fornecer energia elétrica para a partida do motor e para os sistemas elétricos com o motor desligado", "Gerar energia continuamente enquanto o motor está funcionando", "Armazenar o combustível pressurizado para a injeção", "Acionar mecanicamente as rodas motrizes"],
+["Qual componente gera energia elétrica e recarrega a bateria enquanto o motor está em funcionamento?", "O alternador", "O motor de partida", "A vela de ignição", "O radiador"],
+["Qual é a função do motor de partida, também chamado de motor de arranque?", "Girar o virabrequim para dar início ao funcionamento do motor", "Manter o motor funcionando em marcha lenta", "Acionar a ventoinha do radiador", "Transmitir a força do motor para as rodas"],
+["Terminais da bateria oxidados ou frouxos podem causar qual problema?", "Mau contato elétrico e dificuldade na partida do motor", "Aumento da pressão do óleo do motor", "Desgaste acelerado das pastilhas de freio", "Perda de alinhamento das rodas dianteiras"],
+["Qual é a função da embreagem em um veículo com câmbio manual?", "Acoplar e desacoplar o motor da caixa de câmbio para permitir a troca de marchas e a partida do veículo", "Frear as rodas traseiras quando o veículo está estacionado", "Regular a temperatura de funcionamento do motor", "Acionar o sistema de direção assistida"],
+["Quando a embreagem está patinando, qual sintoma é típico?", "A rotação do motor sobe sem aumento correspondente da velocidade do veículo", "O pedal de freio fica duro e pesado", "O volante vibra apenas com o veículo parado", "A luz da bateria acende ao ligar os faróis"],
+["No câmbio manual, o que as diferentes marchas proporcionam ao veículo?", "Relações distintas entre força e velocidade transmitidas às rodas", "Diferentes pressões para os pneus dianteiros e traseiros", "Variações na temperatura do líquido de arrefecimento", "Mudanças no funcionamento dos faróis e das lanternas"],
+["Por que o condutor não deve manter o pé apoiado sobre o pedal da embreagem durante a condução?", "Porque isso provoca desgaste prematuro do conjunto da embreagem", "Porque isso desliga o alternador e descarrega a bateria", "Porque isso aumenta a pressão dos pneus", "Porque isso bloqueia o funcionamento do ABS"],
+["Qual é a função da direção hidráulica ou elétrica assistida?", "Reduzir o esforço necessário para girar o volante", "Aumentar a potência do motor em ultrapassagens", "Impedir o desgaste dos pneus dianteiros", "Acionar os freios automaticamente em descidas"],
+["Folga excessiva no volante de direção pode indicar qual situação?", "Desgaste ou problema em componentes da direção, exigindo inspeção em oficina", "Calibragem correta dos quatro pneus", "Nível adequado do óleo do motor", "Funcionamento normal do sistema de arrefecimento"],
+["Qual componente transmite o movimento do volante para as rodas direcionais?", "A caixa de direção", "O catalisador", "O alternador", "A bomba de combustível"],
+["Um escapamento furado ou com vazamento pode causar qual problema?", "Ruído excessivo e escape de gases antes da saída final do sistema", "Melhora no desempenho e redução do consumo de combustível", "Aumento da eficiência dos freios", "Recarga mais rápida da bateria"],
+["Qual é a função do silenciador, ou abafador, do escapamento?", "Reduzir o ruído produzido pelos gases que saem do motor", "Eliminar todos os gases poluentes do escapamento", "Regular a pressão do óleo do motor", "Acionar a ventoinha do radiador"],
+["Se a luz de advertência da bateria permanecer acesa com o motor em funcionamento, o que isso geralmente indica?", "Falha no sistema de carga, como problema no alternador ou em sua correia", "Nível baixo do líquido de arrefecimento", "Desgaste das pastilhas de freio", "Pressão insuficiente nos pneus"],
+["Se o indicador de temperatura do motor subir excessivamente ou a luz correspondente acender, qual é a conduta correta?", "Parar em local seguro, desligar o motor e aguardar o resfriamento antes de qualquer verificação no reservatório", "Continuar rodando em alta velocidade para ventilar o radiador", "Abrir imediatamente a tampa do reservatório quente para liberar o vapor", "Desligar o ar-condicionado e seguir viagem normalmente por longas distâncias"],
+["A luz de advertência do sistema de freio acesa com o freio de estacionamento liberado pode indicar o quê?", "Nível baixo do fluido de freio ou falha no sistema de freios", "Excesso de combustível no tanque", "Desgaste das palhetas do limpador", "Necessidade de alinhamento das rodas"],
+["O que geralmente indica a luz de anomalia do motor, conhecida como luz da injeção, acesa no painel?", "Falha detectada no sistema de gerenciamento do motor ou de emissões, que requer diagnóstico", "Que o freio de estacionamento está acionado", "Que os faróis altos estão ligados", "Que a pressão dos pneus está correta"],
+["Por que o fluido de freio deve ser substituído nos prazos recomendados?", "Porque ele absorve umidade com o tempo, o que pode reduzir a eficiência da frenagem", "Porque ele lubrifica os pistões do motor", "Porque ele resfria o radiador em dias quentes", "Porque ele alimenta o sistema de injeção eletrônica"],
+["Nível baixo do fluido da direção hidráulica pode causar qual sintoma?", "Maior esforço ao girar o volante e ruído ao esterçar", "Aumento da potência do motor", "Melhora na eficiência dos freios", "Redução do consumo de combustível"],
+["Qual é a importância do aditivo no líquido de arrefecimento, conforme especificação do fabricante?", "Proteger o sistema contra corrosão e ajudar no controle da temperatura de ebulição e congelamento", "Aumentar a octanagem do combustível", "Lubrificar a caixa de câmbio manual", "Impedir o desgaste das pastilhas de freio"],
+["Na manutenção preventiva, o que deve orientar os prazos de revisão do veículo?", "As recomendações do manual do fabricante, por quilometragem ou tempo, o que ocorrer primeiro", "Apenas o aparecimento de ruídos estranhos no motor", "Somente a troca de proprietário do veículo", "A vontade do condutor, sem relação com o uso do veículo"],
+["Correias e mangueiras ressecadas ou rachadas devem ser substituídas preventivamente por qual motivo?", "Porque podem romper e causar falhas graves, como superaquecimento ou parada do motor", "Porque aumentam a pressão dos pneus", "Porque descarregam a bateria com o veículo estacionado", "Porque prejudicam o funcionamento do limpador de para-brisa"],
+["Um filtro de ar do motor muito sujo pode causar qual efeito?", "Redução do desempenho do motor e possível aumento do consumo de combustível", "Aumento da eficiência dos freios ABS", "Melhora da recarga da bateria pelo alternador", "Redução do desgaste dos pneus"],
+["Por que palhetas do limpador de para-brisa ressecadas ou danificadas devem ser substituídas?", "Porque prejudicam a visibilidade em dias de chuva ao não limpar adequadamente o vidro", "Aumentam o consumo de óleo do motor", "Desregulam o alinhamento das rodas", "Impedem o acionamento do freio de estacionamento"],
+["Quando o veículo possui extintor de incêndio, qual verificação de manutenção é importante?", "Conferir o prazo de validade e a pressão indicada no manômetro", "Completar o extintor com água a cada revisão", "Retirar o lacre para testar o jato periodicamente", "Guardar o extintor solto no porta-malas, sem fixação"],
+["Em caso de pane ou acidente, para que serve o triângulo de sinalização?", "Alertar os demais condutores sobre o veículo parado, sendo posicionado a uma distância segura atrás dele", "Indicar que o veículo está apenas estacionado em local permitido", "Substituir as luzes de advertência do painel", "Sinalizar a necessidade de troca de óleo do motor"],
+["Por que o estepe deve ser verificado periodicamente, mesmo sem uso?", "Para garantir que esteja calibrado e em condições de uso em uma emergência", "Para aumentar a capacidade do tanque de combustível", "Para melhorar o alinhamento das rodas em uso normal", "Para reduzir o desgaste dos amortecedores"]
 ];
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -199,7 +618,72 @@ I|Estacionamento|E
 I|Posto de abastecimento|⛽
 I|Telefone|📞
 I|Restaurante|🍴
-I|Hotel|🛏`.split('\n').map(l=>l.split('|'));
+I|Hotel|🛏
+R|Velocidade mínima permitida|30
+R|Comprimento máximo permitido|10m
+R|Peso máximo permitido por eixo|6t/eixo
+X|Proibido trânsito de motocicletas, motonetas e ciclomotores|🏍
+X|Proibido trânsito de tratores e máquinas agrícolas|🚜
+X|Proibido trânsito de veículos de tração animal|🐴
+X|Proibido trânsito de carros de mão|🛒
+X|Proibido mudar de faixa de trânsito|↔
+O|Siga em frente ou vire à esquerda|↑↰
+O|Siga em frente ou vire à direita|↑↱
+O|Vire à esquerda ou à direita|↰↱
+O|Passagem obrigatória|↘
+O|Passagem obrigatória à esquerda|↙
+O|Circulação exclusiva de ônibus|🚌
+O|Circulação exclusiva de caminhões|🚚
+O|Pedestre, ande pela esquerda|🚶⬅
+O|Pedestre, ande pela direita|🚶➡
+O|Ciclista, transite à esquerda|🚲⬅
+O|Ciclista, transite à direita|🚲➡
+O|Circulação compartilhada de ciclistas e pedestres|🚲🚶
+R|Duplo sentido de circulação|⇅
+R|Uso obrigatório de luz baixa|💡
+R|Estacionamento regulamentado|E🕐
+A|Curva à esquerda|↩
+A|Curva à direita|↪
+A|Pista sinuosa à esquerda|∿
+A|Pista sinuosa à direita|∾
+A|Entroncamento à esquerda|⊣
+A|Entroncamento à direita|⊢
+A|Interseção em T|⊤
+A|Bifurcação em Y|Y
+A|Entroncamento oblíquo à esquerda|⤢
+A|Entroncamento oblíquo à direita|⤡
+A|Junções sucessivas contrárias, primeira à esquerda|⇤
+A|Junções sucessivas contrárias, primeira à direita|⇥
+A|Mão dupla adiante|⇵
+A|Sentido único|➡
+A|Início de pista dupla|⫴
+A|Fim de pista dupla|⫵
+A|Pista dividida|⑂
+A|Estreitamento de pista à esquerda|◁
+A|Estreitamento de pista à direita|▷
+A|Alargamento de pista|◇
+A|Pista irregular|≋
+A|Área com desmoronamento|🪨
+A|Projeção de cascalho|✦
+A|Ponte móvel|🌁
+A|Túnel|🕳
+A|Área escolar|🏫
+A|Trânsito compartilhado por ciclistas e pedestres|🚲🚶
+A|Trânsito de tratores ou maquinário agrícola|🚜
+A|Rua sem saída|⛔
+A|Peso bruto total limitado|⚖
+A|Peso limitado por eixo|⊕
+A|Comprimento limitado|↔m
+A|Largura limitada|↔
+I|Borracharia|🛞
+I|Oficina mecânica|🔧
+I|Pronto-socorro|✚
+I|Área de descanso|🅿
+I|Ponto de parada de ônibus|🚏
+I|Ponto de táxi|🚕
+I|Terminal rodoviário|🧳
+I|Informação turística|ℹ
+I|Camping|⛺`.split('\n').map(l=>l.split('|'));
 // Infrações: descrição|natureza (l leve, m média, g grave, v gravíssima)
 const IN=`Dirigir sob influência de álcool|v|s
 Recusar-se a fazer o teste do bafômetro|v|s
@@ -221,7 +705,69 @@ Parar o veículo sobre a faixa de pedestres na mudança de sinal|m
 Deixar de manter acesa a luz baixa em rodovia durante o dia|m
 Dirigir sem portar a CNH|l
 Dirigir sem portar o documento de licenciamento do veículo|l
-Usar a buzina de forma prolongada ou desnecessária|l`.split('\n').map(l=>l.split('|'));
+Usar a buzina de forma prolongada ou desnecessária|l
+Dirigir com a CNH suspensa ou cassada|v
+Dirigir veículo de categoria diferente da habilitação|v
+Entregar a direção a pessoa sem habilitação|v
+Segurar ou manusear telefone celular enquanto dirige|v
+Transitar pela contramão em via de sentido único|v
+Transitar pelo acostamento|v
+Ultrapassar pelo acostamento|v
+Ultrapassar em curva sem visibilidade|v
+Ultrapassar veículo parado na faixa de pedestres|v
+Estacionar em vaga reservada a pessoa com deficiência sem credencial|v
+Estacionar em vaga reservada a idoso sem credencial|v
+Conduzir motocicleta com passageiro sem capacete|v
+Conduzir motocicleta com os faróis apagados|v
+Transportar em motocicleta criança menor de 10 anos|v
+Dirigir ameaçando os pedestres|v
+Exibir manobra perigosa com o veículo|v|s
+Forçar passagem entre veículos que transitam em sentidos opostos|v|s
+Deixar de parar diante da placa de parada obrigatória|v
+Transitar com veículo sem placas de identificação|v
+Transitar com placa de identificação ilegível|v
+Derramar ou lançar carga sobre a via|v
+Transportar carga com dimensões excedentes sem autorização|v
+Não guardar distância de segurança lateral ou frontal|g
+Dirigir sem atenção ou sem os cuidados indispensáveis à segurança|l
+Estacionar em fila dupla|g
+Estacionar na contramão da direção|g
+Estacionar afastado do meio-fio a mais de 1 metro|g
+Estacionar sobre pontes, viadutos ou túneis|g
+Parar em fila dupla|g
+Transitar em marcha a ré por longa distância|g
+Deixar de sinalizar veículo imobilizado na via|g
+Usar luz alta ofuscando condutor que vem em sentido contrário|g
+Não reduzir a velocidade próximo a escola ou hospital|g
+Seguir veículo de emergência em serviço|g
+Arremessar objetos de dentro do veículo|g
+Transportar pessoas no compartimento de carga|g
+Conduzir veículo sem equipamento obrigatório|g
+Conduzir veículo com equipamento obrigatório ineficiente|g
+Retornar em local proibido pela sinalização|g
+Estacionar em local proibido pela sinalização|m
+Estacionar diante de guia rebaixada de entrada de veículos|m
+Estacionar a menos de 5 metros da esquina|m
+Parar em ponto de ônibus|m
+Parar sobre ciclovia ou ciclofaixa|m
+Dirigir usando fones de ouvido|m
+Dirigir com o braço do lado de fora do veículo|m
+Dirigir usando calçado que não se firme nos pés|m
+Deixar de manter acesa a luz baixa durante a noite|m
+Usar viseira do capacete levantada em movimento|m
+Atirar objetos ou líquidos pela janela do veículo|m
+Utilizar o veículo para jogar água sobre pedestres|m
+Ficar sem combustível na via pública|m
+Não remover veículo de acidente sem vítima quando possível|m
+Usar buzina em local proibido pela sinalização|l
+Usar luz alta em via com iluminação pública|l
+Estacionar afastado do meio-fio de 50 centímetros a 1 metro|l
+Estacionar no acostamento sem motivo de força maior|l
+Parar sobre a faixa de pedestres na mudança de sinal|l
+Deixar de dar passagem pela esquerda quando solicitado|m
+Parar o veículo afastado do meio-fio de 50 centímetros a 1 metro|l
+Estacionar no passeio ou sobre a calçada|g
+Parar no passeio ou sobre a calçada|m`.split('\n').map(l=>l.split('|'));
 function svg(t,g){const T=(s,c,f)=>`<text x="40" y="42" text-anchor="middle" dominant-baseline="central" font-size="${s}" font-weight="700" fill="${c}" font-family="Arial,sans-serif">${f}</text>`,z=g.length>2?20:30;let b;
 if(t=='A')b=`<polygon points="40,3 77,40 40,77 3,40" fill="#ffd400" stroke="#111" stroke-width="4"/>`+T(z,'#111',g);
 else if(t=='S')b=`<polygon points="25,4 55,4 76,25 76,55 55,76 25,76 4,55 4,25" fill="#d00" stroke="#fff" stroke-width="3"/>`+T(18,'#fff',g);
@@ -237,7 +783,9 @@ const grp=t=>'RXEBNOSD'.includes(t)?0:t=='A'?1:2;
 function mk(){const B=Q.slice();
 SG.forEach(([t,n,g])=>{const w=sh(SG.filter(s=>grp(s[0])==grp(t)&&s[1]!=n)).slice(0,3),im=svg(t,g);
 B.push(['A mensagem contida na placa ao lado é:',n,...w.map(s=>s[1]),im]);
-B.push([`Qual placa indica: “${n}”?`,im,...w.map(s=>svg(s[0],s[2]))])});
+B.push([`Qual placa indica: “${n}”?`,im,...w.map(s=>svg(s[0],s[2]))]);
+const GN=['de regulamentação, com mensagem imperativa','de advertência, alertando para perigo ou condição da via','de indicação, informando serviços, destinos ou orientação'];
+B.push([`A placa “${n}” pertence ao grupo das placas:`,GN[grp(t)],...GN.filter((_,k)=>k!=grp(t)),'de obras, usada só em intervenções temporárias na via'])});
 IN.forEach(([d,c,s])=>{const o=Object.keys(NM).filter(k=>k!=c);
 B.push([`A infração “${d}” é classificada como:`,NM[c],...o.map(k=>NM[k])]);
 B.push(s?[`Quantos pontos soma na CNH a infração “${d}”?`,'Não soma pontos: ela gera suspensão específica do direito de dirigir',PT[c]+' pontos',...o.slice(0,2).map(k=>PT[k]+' pontos')]
