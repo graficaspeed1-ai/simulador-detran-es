@@ -72,6 +72,7 @@ button,.ro,.cell{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .prem{border:2px solid #f0b400;border-radius:8px;padding:16px;margin:14px 0;background:linear-gradient(180deg,#fff8e1,#fff);color:#222}
 .exp{background:#eef6ff;border-left:4px solid var(--bl);padding:10px;margin-top:10px;text-align:left;color:#123}
 .lock{background:#fff8e1;border:1px solid #f0b400;border-radius:6px;padding:12px;margin:12px 0;color:#222}
+.pixbox{text-align:center;margin:14px 0}.pixbox canvas{background:#fff;border:1px solid var(--bd);border-radius:8px;max-width:100%}.pixbox textarea{width:100%;font:12px monospace;padding:8px;border:1px solid var(--bd);border-radius:4px;margin:8px 0;word-break:break-all}.preco{font-size:30px;font-weight:700;color:var(--pri)}#ucode{text-transform:uppercase;letter-spacing:2px;font-weight:700}
 </style>
 </head>
 <body>
@@ -571,13 +572,118 @@ const CONFIG={
  admobAppId:'TROCAR_PELO_SEU_ID',          // ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
  admobBannerId:'TROCAR_PELO_SEU_ID',       // ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
  admobInterstitialId:'TROCAR_PELO_SEU_ID', // ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
- premiumProductId:'premium_sem_anuncios'   // ID do produto criado no Play Console
+ premiumProductId:'premium_sem_anuncios',  // ID do produto criado no Play Console
+ // ===== Desbloqueio via Pix (preencha antes de vender) =====
+ PIX_CHAVE:'03190614776',         // chave Pix (e-mail, telefone, CPF/CNPJ ou aleatória)
+ PIX_NOME:'Jefferson Siqueira de And',               // nome do recebedor (máx. 25 caracteres no Pix)
+ PIX_CIDADE:'VITORIA',           // cidade do recebedor (máx. 15 caracteres)
+ PRECO:'35.00',                            // valor do desbloqueio em reais
+ WHATSAPP:'5527997065678',           // só números, com DDI+DDD, ex.: 5527999999999
+ SEGREDO_CODIGO:'cnh-ae67064ed54a8ddf' // troque por uma frase secreta sua; o mesmo segredo vai no gerador-codigo.html. Não compartilhe!
 };
 const isApp=()=>!!window.AndroidApp||location.protocol=='file:';
 function isPremium(){try{if(new URLSearchParams(location.search).get('premium')=='1')localStorage.setItem('simulado_premium','1');
  if(window.AndroidApp&&AndroidApp.isPremium&&AndroidApp.isPremium())return true;
  return localStorage.getItem('simulado_premium')=='1'}catch(e){return false}}
 function setPremium(v){try{v?localStorage.setItem('simulado_premium','1'):localStorage.removeItem('simulado_premium')}catch(e){}}
+// ===== Teste rápido grátis: 1 uso; resto bloqueado até desbloquear =====
+function freeUsed(){try{return localStorage.getItem('simulado_teste_rapido_usado')=='1'}catch(e){return false}}
+function markFreeUsed(){try{localStorage.setItem('simulado_teste_rapido_usado','1')}catch(e){}}
+function lockedMode(m){if(isPremium())return false;return !(m&&m.id=='rapido'&&!freeUsed())}
+// ===== Código de desbloqueio derivado do nome/e-mail + segredo =====
+function normId(v){return String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
+function hash53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function unlockCodeFor(id){const ALF='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let h=hash53(CONFIG.SEGREDO_CODIGO+'|'+normId(id)+'|simulado-cnh',7);let out='';for(let i=0;i<8;i++){out+=ALF[h%32];h=Math.floor(h/32)}return out.slice(0,4)+'-'+out.slice(4)}
+function tryUnlock(id,code){if(!normId(id))return false;const c=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c!==unlockCodeFor(id).replace('-',''))return false;setPremium(true);try{localStorage.setItem('simulado_desbloqueio_id',normId(id))}catch(e){}return true}
+// ===== Pix copia-e-cola (BR Code) gerado localmente =====
+const isPlaceholder=v=>!v||String(v).includes('TROCAR');
+function pixConfigured(){return !isPlaceholder(CONFIG.PIX_CHAVE)&&!isPlaceholder(CONFIG.PIX_NOME)&&!isPlaceholder(CONFIG.PIX_CIDADE)}
+function whatsConfigured(){return !isPlaceholder(CONFIG.WHATSAPP)&&String(CONFIG.WHATSAPP).replace(/\D/g,'').length>=12}
+function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021)&0xFFFF:(crc<<1)&0xFFFF}return crc.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(){const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+ const norm=(v,max)=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim().slice(0,max);
+ const gui=f('00','br.gov.bcb.pix')+f('01',String(CONFIG.PIX_CHAVE).trim());
+ let p=f('00','01')+f('26',gui)+f('52','0000')+f('53','986')+f('54',Number(CONFIG.PRECO).toFixed(2))+f('58','BR')+f('59',norm(CONFIG.PIX_NOME,25))+f('60',norm(CONFIG.PIX_CIDADE,15))+f('62',f('05','SIMULADOCNH'))+'6304';
+ return p+crc16(p)}
+/* QR code gerado no navegador (sem serviço externo). Modo byte, correção M, versões 1-10. */
+function qrMatrix(text){
+ const CAP=[null,[16,10,[[1,16]]],[28,16,[[1,28]]],[44,26,[[1,44]]],[64,18,[[2,32]]],[86,24,[[2,43]]],[108,16,[[4,27]]],[124,18,[[4,31]]],[154,22,[[2,38],[2,39]]],[182,22,[[3,36],[2,37]]],[216,26,[[4,43],[1,44]]]];
+ const ALN=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+ const REM=[0,0,7,7,7,7,7,0,0,0,0];
+ const bytes=[];const utf=unescape(encodeURIComponent(text));
+ for(let i=0;i<utf.length;i++)bytes.push(utf.charCodeAt(i));
+ let ver=0;for(let v=1;v<=10;v++){const need=bytes.length+(v<10?2:3);if(need<=CAP[v][0]){ver=v;break}}
+ if(!ver)return null;
+ const ndata=CAP[ver][0],nec=CAP[ver][1],groups=CAP[ver][2];
+ const bits=[];const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+ put(0,Math.min(4,ndata*8-bits.length));
+ while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+ for(let p=0;data.length<ndata;p++)data.push(p%2?0x11:0xEC);
+ const EXP=new Array(512),LOG=new Array(256);
+ for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D}
+ for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+ const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+ let gen=[1];
+ for(let i=0;i<nec;i++){const ng=new Array(gen.length+1).fill(0);for(let j=0;j<gen.length;j++){ng[j]^=gmul(gen[j],EXP[i]);ng[j+1]^=gen[j]}gen=ng}
+ const blocks=[],ecs=[];let off=0;
+ groups.forEach(([cnt,per])=>{for(let b=0;b<cnt;b++){
+  const blk=data.slice(off,off+per);off+=per;blocks.push(blk);
+  const rem=new Array(nec).fill(0);
+  blk.forEach(byte=>{const f=byte^rem.shift();rem.push(0);for(let j=0;j<nec;j++)rem[j]^=gmul(gen[nec-1-j],f)});
+  ecs.push(rem)}});
+ const code=[];const maxPer=Math.max(...blocks.map(b=>b.length));
+ for(let i=0;i<maxPer;i++)blocks.forEach(b=>{if(i<b.length)code.push(b[i])});
+ for(let i=0;i<nec;i++)ecs.forEach(e=>code.push(e[i]));
+ const allBits=[];code.forEach(b=>{for(let i=7;i>=0;i--)allBits.push((b>>>i)&1)});
+ for(let i=0;i<REM[ver];i++)allBits.push(0);
+ const n=17+4*ver,m=[],fn=[];
+ for(let r=0;r<n;r++){m.push(new Array(n).fill(0));fn.push(new Array(n).fill(false))}
+ const set=(r,c,v)=>{if(r>=0&&r<n&&c>=0&&c<n){m[r][c]=v;fn[r][c]=true}};
+ const finder=(r0,c0)=>{for(let r=-1;r<8;r++)for(let c=-1;c<8;c++){const d=Math.max(Math.abs(r-3),Math.abs(c-3));set(r0+r,c0+c,d!==2&&d!==4?1:0)}};
+ finder(0,0);finder(0,n-7);finder(n-7,0);
+ for(let i=8;i<n-8;i++){set(6,i,i%2?0:1);set(i,6,i%2?0:1)}
+ ALN[ver].forEach(r=>ALN[ver].forEach(c=>{
+  if((r<=8&&c<=8)||(r<=8&&c>=n-9)||(r>=n-9&&c<=8))return;
+  for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)set(r+dr,c+dc,Math.max(Math.abs(dr),Math.abs(dc))!==1?1:0)}));
+ for(let i=0;i<9;i++){if(i!==6){fn[8][i]=true;fn[i][8]=true}}
+ for(let i=0;i<8;i++){fn[8][n-1-i]=true;fn[n-1-i][8]=true}
+ set(n-8,8,1);
+ if(ver>=7){let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)?0x1F25:0);const vi=(ver<<12)|rem;
+  for(let i=0;i<18;i++){const bit=(vi>>>i)&1;set(Math.floor(i/3),i%3+n-11,bit);set(i%3+n-11,Math.floor(i/3),bit)}}
+ let bi=0,up=true;
+ for(let c=n-1;c>0;c-=2){
+  if(c===6)c=5;
+  for(let k=0;k<n;k++){
+   const r=up?n-1-k:k;
+   for(let dc=0;dc<2;dc++){
+    const col=c-dc;
+    if(fn[r][col])continue;
+    let bit=bi<allBits.length?allBits[bi++]:0;
+    if((r+col)%2===0)bit^=1;
+    m[r][col]=bit;
+   }
+  }
+  up=!up;
+ }
+ let rem2=0;const fdata=0;
+ for(let i=0;i<10;i++)rem2=(rem2<<1)^(((rem2>>>9)&1)?0x537:0);
+ const fmt=((fdata<<10)|rem2)^0x5412;
+ const fbit=i=>(fmt>>>(14-i))&1;
+ for(let i=0;i<6;i++)m[8][i]=fbit(i);
+ m[8][7]=fbit(6);m[8][8]=fbit(7);m[7][8]=fbit(8);
+ for(let i=9;i<15;i++)m[14-i][8]=fbit(i);
+ for(let i=0;i<8;i++)m[n-1-i][8]=fbit(i);
+ for(let i=8;i<15;i++)m[8][n-15+i]=fbit(i);
+ m[n-8][8]=1;
+ return m;
+}
+function drawQr(cv,text){if(!cv||!cv.getContext)return;const m=qrMatrix(text);if(!m)return;
+ const n=m.length,quiet=4,scale=Math.max(3,Math.floor(260/(n+quiet*2))),size=(n+quiet*2)*scale;
+ cv.width=size;cv.height=size;cv.style.width=size+'px';cv.style.height=size+'px';
+ const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale)}
 const adHtml=pos=>isPremium()?'':`<div class="ad" data-ad="${pos}">Anúncio</div>`;
 function showInterstitial(done){if(isPremium())return done();
  if(window.AndroidApp&&AndroidApp.showInterstitial){try{AndroidApp.showInterstitial()}catch(e){}return done()}
@@ -823,36 +929,68 @@ return B}
 const esc=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>[s/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');
 const L='ABCD',MODES=[
-{nome:'Teste rápido',n:10,time:0,fb:1,d:'10 perguntas sorteadas, com a resposta certa logo após cada questão. Sem cronômetro.'},
-{nome:'Simulado com respostas',n:30,time:0,fb:1,d:'30 perguntas sorteadas, com a resposta certa após cada questão. Sem cronômetro.'},
-{nome:'Prova simulada',n:30,time:50,fb:0,d:'30 perguntas sorteadas, 50 minutos e gabarito só no final.'}];
+{id:'rapido',nome:'Teste rápido',n:10,time:0,fb:1,d:'10 perguntas sorteadas, com a resposta certa logo após cada questão. Sem cronômetro.'},
+{id:'simulado',nome:'Simulado com respostas',n:30,time:0,fb:1,d:'30 perguntas sorteadas, com a resposta certa após cada questão. Sem cronômetro.'},
+{id:'prova',nome:'Prova simulada',n:30,time:50,fb:0,d:'30 perguntas sorteadas, 50 minutos e gabarito só no final.'}];
 let S,M;
-function home(){if(S)clearInterval(S.timer);$('#cnt').textContent=$('#tmr').textContent='';app.className='pg';app.innerHTML=`<h1>Escolha como quer praticar</h1><p class="lg">A cada tentativa as questões são sorteadas de um banco de ${mk().length} perguntas, em ordem e com alternativas diferentes.</p><div class="md">${MODES.map((m,i)=>`<button data-i="${i}"><b>${m.nome}</b><span>${m.d}</span></button>`).join('')}</div>${adHtml('banner-home')}<div class="prem"><b>${isPremium()?'⭐ Premium ativo':'⭐ Premium'}</b><p>${isPremium()?'Sem anúncios, questões comentadas e estatísticas por assunto liberados.':'Sem anúncios, questões comentadas, estatísticas por assunto e simulados ilimitados.'}</p><button class="b" id="pm">${isPremium()?'Ver Premium':'Conhecer o Premium'}</button></div><p class="disc">${DISCLAIMER}</p>`;
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{M=MODES[b.dataset.i];M.time?login():intro()});
+function home(){if(S)clearInterval(S.timer);$('#cnt').textContent=$('#tmr').textContent='';app.className='pg';
+const prem=isPremium(),used=freeUsed();
+app.innerHTML=`<h1>Escolha como quer praticar</h1><p class="lg">A cada tentativa as questões são sorteadas de um banco de ${mk().length} perguntas, em ordem e com alternativas diferentes.</p>${prem?'':`<p class="lock">🎁 <b>Teste rápido grátis: 1 uso.</b> Os demais modos, as questões comentadas e as estatísticas são liberados com o desbloqueio de <b>R$ ${Number(CONFIG.PRECO).toFixed(2).replace('.',',')}</b> via Pix.</p>`}<div class="md">${MODES.map((m,i)=>{const lk=lockedMode(m);const note=prem?m.d:m.id=='rapido'?(used?'🔒 Uso gratuito já utilizado. Desbloqueie para continuar estudando.':'🎁 Grátis, 1 uso. '+m.d):'🔒 Bloqueado. '+m.d;return`<button data-i="${i}"><b>${lk?'🔒 ':''}${m.nome}</b><span>${note}</span></button>`}).join('')}</div>${adHtml('banner-home')}<div class="prem"><b>${prem?'⭐ Premium ativo':'⭐ Desbloquear tudo'}</b><p>${prem?'Sem anúncios, questões comentadas e estatísticas por assunto liberados.':'Simulados ilimitados, questões comentadas, estatísticas por assunto e sem anúncios, por R$ '+Number(CONFIG.PRECO).toFixed(2).replace('.',',')+' via Pix.'}</p><button class="b" id="pm">${prem?'Ver Premium':'Desbloquear via Pix'}</button></div><p class="disc">${DISCLAIMER}</p>`;
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{M=MODES[b.dataset.i];if(lockedMode(M))return premium();M.time?login():intro()});
 $('#pm').onclick=premium}
-function premium(){app.className='pg';
-app.innerHTML=`<h1>⭐ Premium</h1><div class="prem"><p><b>Estude sem interrupções e saiba onde está errando:</b></p><ul><li>Sem anúncios</li><li>Questões comentadas, com explicação da resposta</li><li>Estatísticas por assunto (acerto por categoria)</li><li>Simulados ilimitados</li></ul><p>${isPremium()?'<b>Premium ativo neste aparelho.</b>':'Pagamento único, sem mensalidade, pela Play Store.'}</p>
-${isPremium()?'':`<button class="b" id="buy">${isApp()?'Assinar o Premium':'Em breve no app Android'}</button> <button class="b g" id="rst">Já comprei / restaurar</button>`}
-<p class="disc" id="pmsg"></p></div><button class="b g" id="bk">Voltar</button><p class="disc">${DISCLAIMER}</p>`;
+function premium(){app.className='pg';const prem=isPremium();
+const preco='R$ '+Number(CONFIG.PRECO).toFixed(2).replace('.',',');
+const pixOk=pixConfigured(),whatsOk=whatsConfigured();
+app.innerHTML=`<h1>⭐ Desbloquear o Simulado CNH</h1><div class="prem">
+<p><b>Com o desbloqueio você libera:</b></p>
+<ul><li>Teste rápido ilimitado</li><li>Simulado com respostas (30 questões)</li><li>Prova simulada cronometrada (30 questões em 50 minutos)</li><li>Questões comentadas, com explicação da resposta</li><li>Estatísticas por assunto (acerto por categoria)</li><li>Sem anúncios</li></ul>
+${prem?'<p><b>✅ Desbloqueado neste aparelho. Bons estudos!</b></p>':`
+<p class="preco">${preco}</p><p>Pagamento único via Pix, sem mensalidade.</p>
+<label>1) Seu nome ou e-mail<input id="uid" autocomplete="email" placeholder="Ex.: maria@email.com"></label>
+<p class="lg">Use o mesmo nome/e-mail ao enviar o comprovante: o código de desbloqueio é gerado para ele.</p>
+${pixOk?`<p><b>2) Pague com Pix</b> — aponte a câmera do banco para o QR code ou use o copia-e-cola:</p>
+<div class="pixbox"><canvas id="pixqr" aria-label="QR code Pix para pagamento"></canvas>
+<textarea id="pixcode" readonly rows="3">${pixPayload()}</textarea>
+<button class="b g" id="copypix">Copiar código Pix</button></div>`
+:'<p class="lock">⚠️ <b>Pagamento em configuração.</b> O Pix ainda não foi configurado pelo responsável do app. Volte em breve.</p>'}
+<p><b>3) Envie o comprovante</b> e receba seu código de desbloqueio:</p>
+${whatsOk?'<button class="b" id="whats">Já paguei — enviar comprovante</button>':'<p class="lock">⚠️ WhatsApp para envio do comprovante ainda não configurado.</p>'}
+<p><b>4) Digite o código recebido:</b></p>
+<label>Código de desbloqueio<input id="ucode" placeholder="XXXX-XXXX" autocomplete="off"></label>
+<button class="b" id="unlock">Desbloquear</button>
+<p class="disc" id="pmsg"></p>
+${window.AndroidApp&&AndroidApp.buyPremium?'<p class="lg">Prefere pela Play Store? <button class="b g" id="buy">Comprar o Premium</button> <button class="b g" id="rst">Restaurar compra</button></p>':''}`}
+</div><button class="b g" id="bk">Voltar</button><p class="disc">${DISCLAIMER}</p>`;
 $('#bk').onclick=home;
-const buy=$('#buy');if(buy)buy.onclick=()=>{if(window.AndroidApp&&AndroidApp.buyPremium){AndroidApp.buyPremium(CONFIG.premiumProductId);$('#pmsg').textContent='Abrindo a compra na Play Store…'}
- else $('#pmsg').textContent='A compra do Premium estará disponível no app Android na Play Store. Na versão web, continue estudando grátis.'};
-const rst=$('#rst');if(rst)rst.onclick=()=>{if(window.AndroidApp&&AndroidApp.restorePremium){AndroidApp.restorePremium();$('#pmsg').textContent='Verificando sua compra na Play Store…'}
- else $('#pmsg').textContent='A restauração de compra estará disponível no app Android.'}}
+if(!prem){
+ if(pixOk){drawQr($('#pixqr'),pixPayload());
+  $('#copypix').onclick=()=>{const t=$('#pixcode');t.select();const done=()=>{$('#pmsg').textContent='Código Pix copiado. Cole no app do seu banco.'};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,()=>{try{document.execCommand('copy')}catch(e){}done()});
+   else{try{document.execCommand('copy')}catch(e){}done()}}}
+ if(whatsOk)$('#whats').onclick=()=>{const id=$('#uid').value.trim();
+  const msg='Olá! Paguei '+preco+' via Pix para desbloquear o Simulado CNH.'+(id?' Meu nome/e-mail: '+id+'.':'')+' Segue o comprovante. Pode me enviar o código de desbloqueio?';
+  window.open('https://wa.me/'+String(CONFIG.WHATSAPP).replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank')};
+ $('#unlock').onclick=()=>{const id=$('#uid').value,code=$('#ucode').value;
+  if(!normId(id)){$('#pmsg').textContent='Informe seu nome ou e-mail (o mesmo do comprovante).';return}
+  if(tryUnlock(id,code)){app.className='pg';app.innerHTML=`<div class="prem"><h1>✅ Desbloqueado!</h1><p>Todos os modos, questões comentadas e estatísticas estão liberados neste aparelho, sem anúncios. Bons estudos!</p><button class="b" id="gohome">Começar a estudar</button></div>`;$('#gohome').onclick=home}
+  else $('#pmsg').textContent='Código inválido para esse nome/e-mail. Confira se digitou igual ao que enviou no comprovante.'};
+ const buy=$('#buy');if(buy)buy.onclick=()=>{AndroidApp.buyPremium(CONFIG.premiumProductId);$('#pmsg').textContent='Abrindo a compra na Play Store…'};
+ const rst=$('#rst');if(rst)rst.onclick=()=>{AndroidApp.restorePremium();$('#pmsg').textContent='Verificando sua compra na Play Store…'};
+}}
 function statsHtml(){const by={};S.qs.forEach((q,k)=>{const c=q.cat||'Geral';by[c]=by[c]||[0,0];by[c][1]++;if(ok(k))by[c][0]++});
- if(!isPremium())return`<div class="lock">🔒 <b>Estatísticas por assunto são Premium.</b><br>Veja seu acerto em placas, infrações, legislação e mais. <button class="b" id="pm2">Conhecer o Premium</button></div>`;
+ if(!isPremium())return`<div class="lock">🔒 <b>Estatísticas por assunto estão bloqueadas.</b><br>Veja seu acerto em placas, infrações, legislação e mais. <button class="b" id="pm2">Desbloquear</button></div>`;
  return`<h2>Seu desempenho por assunto</h2><table><tr><th>Assunto</th><th>Acertos</th><th>%</th></tr>${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,[a,n]])=>`<tr><td>${esc(c)}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join('')}</table>`}
-function intro(){const min=Math.ceil(M.n*.7);
+function intro(){if(lockedMode(M))return premium();const min=Math.ceil(M.n*.7);
 app.className='pg';app.innerHTML=`<h1>Simulado DETRAN|ES – ${M.nome}</h1><p>Prepare-se para a prova teórica da CNH com questões sobre legislação, sinalização, direção defensiva, primeiros socorros e meio ambiente.</p><p><b>Recomendações:</b></p><ul><li>A prova tem <b>${M.n} questões</b> de múltipla escolha, sorteadas do banco a cada tentativa.</li><li>Cada questão possui apenas 1 alternativa correta.</li><li>Selecione uma alternativa e clique em “Responder”.</li><li>${M.time?`Tempo de prova: <b>${M.time} minutos</b>.`:'Sem limite de tempo.'}</li><li>${M.fb?'Após responder, a linha da resposta certa fica azul e a errada fica vermelha, com a letra correta indicada.':'O gabarito aparece somente ao final da prova.'}</li><li>Quantidade mínima de acertos para aprovação: <b>${min}</b> (70%).</li><li>Este simulado não substitui a prova oficial do DETRAN|ES.</li></ul>
 <label>Nome do candidato<input id="nm" autocomplete="name" placeholder="Digite seu nome"></label><button class="b g" id="bk">Voltar</button> <button class="b" id="go">Iniciar Simulado</button>`;
 $('#bk').onclick=home;
 $('#go').onclick=()=>begin($('#nm').value.trim()||'Candidato');}
-function begin(nome,tipo,lib){if(lib&&M.time)M=Object.assign({},M,{time:M.time*2});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],e:q[6],cat:q[7],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
+function begin(nome,tipo,lib){if(lockedMode(M))return premium();if(M.id=='rapido'&&!isPremium())markFreeUsed();if(lib&&M.time)M=Object.assign({},M,{time:M.time*2});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],e:q[6],cat:q[7],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
 S.el=0;S.timer=setInterval(()=>{S.el++;if(M.time){S.t--;if(S.t<=0){upd();return finish()}}upd()},1000);draw()}
 function cert(){const n=S.qs.length,ac=S.qs.filter((_,k)=>ok(k)).length,min=Math.ceil(n*.7);app.className='pg';
 app.innerHTML=`<div class="ce"><h1>Certificado de Simulado</h1><p>Certificamos que <b>${esc(S.nome)}</b> realizou o simulado “${S.m.nome}”${S.tipo?' ('+S.tipo+')':''}, obtendo <b>${ac} de ${n}</b> acertos em ${fmt(S.el)}.</p><p>Resultado: <b>${ac>=min?'APROVADO':'REPROVADO'}</b> (mínimo: ${min}).</p><p class="lg">${new Date().toLocaleString('pt-BR')} · Documento de treino, sem valor oficial.</p></div><div class="row"><button class="b" id="pr">Imprimir / salvar PDF</button><button class="b g" id="b2">Voltar</button></div>`;
 $('#pr').onclick=()=>print();$('#b2').onclick=result}
-function login(){if(S)clearInterval(S.timer);app.className='';$('#cnt').textContent=$('#tmr').textContent='';
+function login(){if(lockedMode(M))return premium();if(S)clearInterval(S.timer);app.className='';$('#cnt').textContent=$('#tmr').textContent='';
 app.innerHTML=`<div class="lg2"><div class="lh"><span style="font-size:34px">🧑‍💼</span>Entre com seus dados</div><div class="lf"><label for="ln">Nome (opcional)</label><input type="text" id="ln" autocomplete="name" placeholder="Como quer ser chamado"><label for="lt">Tipo de Prova</label><select id="lt"><option>1ª Habilitação</option><option>Reciclagem</option><option>Atualização de CNH</option></select><span></span><label style="text-align:left"><input type="checkbox" id="lb">Prova com Libras</label><button class="ac" id="ac">Acessar</button></div><div style="text-align:center;font-size:13px;padding:8px 14px 0">${M.nome} · ${M.n} questões · ${M.time?'tempo de '+M.time+' min':'sem limite de tempo'} · mínimo de ${Math.ceil(M.n*.7)} acertos</div><div class="er" id="er"></div><div style="text-align:center"><button class="b g" id="bk">Voltar</button></div></div>`;
 $('#bk').onclick=home;
 $('#ac').onclick=()=>begin($('#ln').value.trim()||'Candidato',$('#lt').value,$('#lb').checked)}
@@ -861,7 +999,7 @@ function upd(){$('#cnt').textContent=S.fim?'':`${S.tipo?S.tipo+' · ':''}Pergunt
 function nxt(){const n=S.qs.length;for(let d=1;d<n;d++){const k=(S.i+d)%n;if(S.r[k]==null){S.i=k;S.v='q';return draw()}}S.v='sum';draw()}
 function draw(){if(S.v=='sum')return summary();upd();app.className='';
 const i=S.i,q=S.qs[i],n=S.qs.length,lk=S.fim||(S.m.fb&&S.r[i]!=null),c=q.o.findIndex(o=>o.c),v=cur(i);
-const fb=lk?`<p><b>${S.r[i]==null?'Sem resposta.':ok(i)?'Você acertou!':'Você errou.'}</b><br>Resposta correta: alternativa ${c+1} (letra ${L[c]}).</p>${isPremium()&&q.e?`<div class="exp">💡 ${esc(q.e)}</div>`:q.e?`<div class="lock">🔒 Questão comentada é Premium. <button class="b" id="pm3">Ver Premium</button></div>`:''}`:'';
+const fb=lk?`<p><b>${S.r[i]==null?'Sem resposta.':ok(i)?'Você acertou!':'Você errou.'}</b><br>Resposta correta: alternativa ${c+1} (letra ${L[c]}).</p>${isPremium()&&q.e?`<div class="exp">💡 ${esc(q.e)}</div>`:q.e?`<div class="lock">🔒 Questão comentada está bloqueada. <button class="b" id="pm3">Desbloquear</button></div>`:''}`:'';
 app.innerHTML=`<div class="qc"><div class="qt">Questão nº ${i+1} - ${esc(q.t)}</div>${q.g?`<div class="sg">${q.g}</div>`:''}</div>
 <div class="bt"><div><div class="hd">Escolha uma das alternativas abaixo.</div>${q.o.map((o,k)=>{let cl='ro';if(lk){if(o.c)cl+=' ok';else if(S.r[i]===k)cl+=' bad'}else if(v===k)cl+=' on';
 return`<div class="${cl}" data-k="${k}" tabindex="0" role="radio" aria-checked="${v===k}"><span class="nb">${k+1}</span><span class="tx">${o.x.startsWith('<svg')?o.x:esc(o.x)}</span></div>`}).join('')}</div>
