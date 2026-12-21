@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Habiliza – Simulado DETRAN ES</title>
+<title>Simulado CNH ES – Estudo para a prova teórica</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--tx:#222;--mut:#555;--pri:#0b4f9c;--btn:#1b4a5e;--bd:#cfd8e3;--box:#f3f7e6;--bb:#c5d89a;--bl:#1565c0;--rd:#d32f2f;--ok:#2e9e44;--wn:#f0b400;--sel:#e1ebd3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14191f;--tx:#e6ebf0;--mut:#a5b3c0;--pri:#5a9be6;--btn:#2f7391;--bd:#33445a;--box:#1f2a1d;--bb:#4b6340;--bl:#2b7de0;--rd:#e0524f;--sel:#2a3a28}}
@@ -67,10 +67,15 @@ button,.ro,.cell{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 @media(max-width:620px){.qc{flex-direction:column;text-align:center}.lf{grid-template-columns:1fr;margin:0 12px}.lf label{text-align:left}.ac{grid-column:1;max-width:none}.lf input,.lf select{max-width:none}.bar{flex-wrap:wrap}}
 @media(min-width:768px){body{font-size:17px}.qt{font-size:18px}.ro{font-size:16px;padding:12px}.sd{font-size:15px}.wrap{max-width:980px}}
 .ce{border:3px double #0b4f9c;padding:24px;text-align:center;margin-bottom:12px}
+.ad{margin:16px 0;padding:14px;border:1px dashed var(--bd);border-radius:6px;text-align:center;color:var(--mut);font-size:13px;background:var(--bg)}
+.disc{font-size:12px;color:var(--mut);text-align:center;margin:16px 4px 0}
+.prem{border:2px solid #f0b400;border-radius:8px;padding:16px;margin:14px 0;background:linear-gradient(180deg,#fff8e1,#fff);color:#222}
+.exp{background:#eef6ff;border-left:4px solid var(--bl);padding:10px;margin-top:10px;text-align:left;color:#123}
+.lock{background:#fff8e1;border:1px solid #f0b400;border-radius:6px;padding:12px;margin:12px 0;color:#222}
 </style>
 </head>
 <body>
-<div class="bar"><div class="lgo">Simulador<b>Digital</b><small>DETRAN|ES</small></div><div class="pill" id="cnt"></div><div class="pill" id="tmr"></div></div><div class="wrap"><div id="app"></div></div>
+<div class="bar"><div class="lgo">Simulador<b>Digital</b><small>Estudo para CNH · ES</small></div><div class="pill" id="cnt"></div><div class="pill" id="tmr"></div></div><div class="wrap"><div id="app"></div></div>
 <script>
 const Q=[
 ["Em cruzamento não sinalizado, tem preferência o veículo que vem:","pela direita do condutor","pela esquerda do condutor","em maior velocidade","com maior porte"],
@@ -561,6 +566,24 @@ const Q=[
 ["Por que o estepe deve ser verificado periodicamente, mesmo sem uso?", "Para garantir que esteja calibrado e em condições de uso em uma emergência", "Para aumentar a capacidade do tanque de combustível", "Para melhorar o alinhamento das rodas em uso normal", "Para reduzir o desgaste dos amortecedores"]
 ];
 const $=s=>document.querySelector(s),app=$('#app');
+// ===== Monetização: troque os IDs abaixo pelos seus (AdMob / Play Console) =====
+const CONFIG={
+ admobAppId:'TROCAR_PELO_SEU_ID',          // ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+ admobBannerId:'TROCAR_PELO_SEU_ID',       // ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
+ admobInterstitialId:'TROCAR_PELO_SEU_ID', // ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
+ premiumProductId:'premium_sem_anuncios'   // ID do produto criado no Play Console
+};
+const isApp=()=>!!window.AndroidApp||location.protocol=='file:';
+function isPremium(){try{if(new URLSearchParams(location.search).get('premium')=='1')localStorage.setItem('simulado_premium','1');
+ if(window.AndroidApp&&AndroidApp.isPremium&&AndroidApp.isPremium())return true;
+ return localStorage.getItem('simulado_premium')=='1'}catch(e){return false}}
+function setPremium(v){try{v?localStorage.setItem('simulado_premium','1'):localStorage.removeItem('simulado_premium')}catch(e){}}
+const adHtml=pos=>isPremium()?'':`<div class="ad" data-ad="${pos}">Anúncio</div>`;
+function showInterstitial(done){if(isPremium())return done();
+ if(window.AndroidApp&&AndroidApp.showInterstitial){try{AndroidApp.showInterstitial()}catch(e){}return done()}
+ app.className='pg';app.innerHTML=`<div class="ad" style="min-height:180px;display:grid;place-items:center">Anúncio</div><p class="disc">Versão gratuita com anúncios. No Premium, sem anúncios.</p><div class="row"><button class="b" id="adok">Continuar</button></div>`;
+ $('#adok').onclick=done}
+const DISCLAIMER='App independente de estudo, sem vínculo com o DETRAN|ES ou qualquer órgão oficial. As questões são material de treino e não são a prova oficial.';
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const NM={l:'leve',m:'média',g:'grave',v:'gravíssima'},PT={l:3,m:4,g:5,v:7};
 // Placas: tipo|nome|símbolo  (R,X,E,B,N,O,S,D = regulamentação; A = advertência; I = indicação)
@@ -780,16 +803,22 @@ if(t=='X'||t=='E')b+=`<line x1="17" y1="17" x2="63" y2="63" stroke="#d00" stroke
 if(t=='B')b+=`<path d="M18 18L62 62M62 18L18 62" stroke="#d00" stroke-width="6"/>`}
 return`<svg viewBox="0 0 80 80" role="img" aria-label="Placa de trânsito">${b}</svg>`}
 const grp=t=>'RXEBNOSD'.includes(t)?0:t=='A'?1:2;
-function mk(){const B=Q.slice();
+const catBase=t=>{t=t.toLowerCase();
+ if(/primeiros socorros|vítima|hemorragia|fratura|queimadura|desmaio|respira|engasg|convuls|choque elétrico|envenen/.test(t))return'Primeiros socorros';
+ if(/meio ambiente|polui|emiss|ruído|recicla|lixo|cidadania|convivência/.test(t))return'Meio ambiente e cidadania';
+ if(/motor|pneu|freio|óleo|bateria|radiador|embreagem|amortecedor|estepe|triângulo|farol|lanterna|limpador|combustível|arrefec/.test(t))return'Mecânica básica';
+ if(/direção defensiva|distância de segurança|aquaplanagem|neblina|chuva|ultrapassagem segura|fadiga|sono|atenção|ponto cego/.test(t))return'Direção defensiva';
+ return'Legislação de trânsito'};
+function mk(){const B=Q.map(q=>[...q,null,'Resposta correta: “'+q[1]+'”. Guarde a regra e compare com as alternativas: as erradas trocam prazos, valores, condições ou invertem a conduta segura/exigida.',catBase(q[0])]);
 SG.forEach(([t,n,g])=>{const w=sh(SG.filter(s=>grp(s[0])==grp(t)&&s[1]!=n)).slice(0,3),im=svg(t,g);
-B.push(['A mensagem contida na placa ao lado é:',n,...w.map(s=>s[1]),im]);
-B.push([`Qual placa indica: “${n}”?`,im,...w.map(s=>svg(s[0],s[2]))]);
+B.push(['A mensagem contida na placa ao lado é:',n,...w.map(s=>s[1]),im,'A placa exibida significa “'+n+'”, do grupo das placas '+['de regulamentação (mensagem imperativa: obedecer)','de advertência (alerta para perigo ou condição da via)','de indicação (serviços, destinos e orientação)'][grp(t)]+'.','Placas de trânsito']);
+B.push([`Qual placa indica: “${n}”?`,im,...w.map(s=>svg(s[0],s[2])),null,'A placa correta é a de “'+n+'” ('+['regulamentação','advertência','indicação'][grp(t)]+'). Associe o desenho ao nome oficial da placa.','Placas de trânsito']);
 const GN=['de regulamentação, com mensagem imperativa','de advertência, alertando para perigo ou condição da via','de indicação, informando serviços, destinos ou orientação'];
-B.push([`A placa “${n}” pertence ao grupo das placas:`,GN[grp(t)],...GN.filter((_,k)=>k!=grp(t)),'de obras, usada só em intervenções temporárias na via'])});
+B.push([`A placa “${n}” pertence ao grupo das placas:`,GN[grp(t)],...GN.filter((_,k)=>k!=grp(t)),'de obras, usada só em intervenções temporárias na via',null,'“'+n+'” é placa '+GN[grp(t)]+'.','Placas de trânsito'])});
 IN.forEach(([d,c,s])=>{const o=Object.keys(NM).filter(k=>k!=c);
-B.push([`A infração “${d}” é classificada como:`,NM[c],...o.map(k=>NM[k])]);
-B.push(s?[`Quantos pontos soma na CNH a infração “${d}”?`,'Não soma pontos: ela gera suspensão específica do direito de dirigir',PT[c]+' pontos',...o.slice(0,2).map(k=>PT[k]+' pontos')]
-:[`Quantos pontos recebe o condutor que comete a infração “${d}”?`,PT[c]+' pontos',...o.map(k=>PT[k]+' pontos')])});
+B.push([`A infração “${d}” é classificada como:`,NM[c],...o.map(k=>NM[k]),null,'“'+d+'” é infração '+NM[c]+(s?': não soma pontos, gera suspensão específica do direito de dirigir.':', que soma '+PT[c]+' pontos na CNH.'),'Infrações e pontos']);
+B.push(s?[`Quantos pontos soma na CNH a infração “${d}”?`,'Não soma pontos: ela gera suspensão específica do direito de dirigir',PT[c]+' pontos',...o.slice(0,2).map(k=>PT[k]+' pontos'),null,'Infrações autossuspensivas como “'+d+'” não somam pontos: geram suspensão específica do direito de dirigir.','Infrações e pontos']
+:[`Quantos pontos recebe o condutor que comete a infração “${d}”?`,PT[c]+' pontos',...o.map(k=>PT[k]+' pontos'),null,'“'+d+'” é infração '+NM[c]+': '+PT[c]+' pontos (leve 3, média 4, grave 5, gravíssima 7).','Infrações e pontos'])});
 return B}
 const esc=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>[s/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');
@@ -798,30 +827,41 @@ const L='ABCD',MODES=[
 {nome:'Simulado com respostas',n:30,time:0,fb:1,d:'30 perguntas sorteadas, com a resposta certa após cada questão. Sem cronômetro.'},
 {nome:'Prova simulada',n:30,time:50,fb:0,d:'30 perguntas sorteadas, 50 minutos e gabarito só no final.'}];
 let S,M;
-function home(){if(S)clearInterval(S.timer);$('#cnt').textContent=$('#tmr').textContent='';app.className='pg';app.innerHTML=`<h1>Escolha como quer praticar</h1><p class="lg">A cada tentativa as questões são sorteadas de um banco de ${mk().length} perguntas, em ordem e com alternativas diferentes.</p><div class="md">${MODES.map((m,i)=>`<button data-i="${i}"><b>${m.nome}</b><span>${m.d}</span></button>`).join('')}</div>`;
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{M=MODES[b.dataset.i];M.time?login():intro()})}
+function home(){if(S)clearInterval(S.timer);$('#cnt').textContent=$('#tmr').textContent='';app.className='pg';app.innerHTML=`<h1>Escolha como quer praticar</h1><p class="lg">A cada tentativa as questões são sorteadas de um banco de ${mk().length} perguntas, em ordem e com alternativas diferentes.</p><div class="md">${MODES.map((m,i)=>`<button data-i="${i}"><b>${m.nome}</b><span>${m.d}</span></button>`).join('')}</div>${adHtml('banner-home')}<div class="prem"><b>${isPremium()?'⭐ Premium ativo':'⭐ Premium'}</b><p>${isPremium()?'Sem anúncios, questões comentadas e estatísticas por assunto liberados.':'Sem anúncios, questões comentadas, estatísticas por assunto e simulados ilimitados.'}</p><button class="b" id="pm">${isPremium()?'Ver Premium':'Conhecer o Premium'}</button></div><p class="disc">${DISCLAIMER}</p>`;
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{M=MODES[b.dataset.i];M.time?login():intro()});
+$('#pm').onclick=premium}
+function premium(){app.className='pg';
+app.innerHTML=`<h1>⭐ Premium</h1><div class="prem"><p><b>Estude sem interrupções e saiba onde está errando:</b></p><ul><li>Sem anúncios</li><li>Questões comentadas, com explicação da resposta</li><li>Estatísticas por assunto (acerto por categoria)</li><li>Simulados ilimitados</li></ul><p>${isPremium()?'<b>Premium ativo neste aparelho.</b>':'Pagamento único, sem mensalidade, pela Play Store.'}</p>
+${isPremium()?'':`<button class="b" id="buy">${isApp()?'Assinar o Premium':'Em breve no app Android'}</button> <button class="b g" id="rst">Já comprei / restaurar</button>`}
+<p class="disc" id="pmsg"></p></div><button class="b g" id="bk">Voltar</button><p class="disc">${DISCLAIMER}</p>`;
+$('#bk').onclick=home;
+const buy=$('#buy');if(buy)buy.onclick=()=>{if(window.AndroidApp&&AndroidApp.buyPremium){AndroidApp.buyPremium(CONFIG.premiumProductId);$('#pmsg').textContent='Abrindo a compra na Play Store…'}
+ else $('#pmsg').textContent='A compra do Premium estará disponível no app Android na Play Store. Na versão web, continue estudando grátis.'};
+const rst=$('#rst');if(rst)rst.onclick=()=>{if(window.AndroidApp&&AndroidApp.restorePremium){AndroidApp.restorePremium();$('#pmsg').textContent='Verificando sua compra na Play Store…'}
+ else $('#pmsg').textContent='A restauração de compra estará disponível no app Android.'}}
+function statsHtml(){const by={};S.qs.forEach((q,k)=>{const c=q.cat||'Geral';by[c]=by[c]||[0,0];by[c][1]++;if(ok(k))by[c][0]++});
+ if(!isPremium())return`<div class="lock">🔒 <b>Estatísticas por assunto são Premium.</b><br>Veja seu acerto em placas, infrações, legislação e mais. <button class="b" id="pm2">Conhecer o Premium</button></div>`;
+ return`<h2>Seu desempenho por assunto</h2><table><tr><th>Assunto</th><th>Acertos</th><th>%</th></tr>${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,[a,n]])=>`<tr><td>${esc(c)}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join('')}</table>`}
 function intro(){const min=Math.ceil(M.n*.7);
 app.className='pg';app.innerHTML=`<h1>Simulado DETRAN|ES – ${M.nome}</h1><p>Prepare-se para a prova teórica da CNH com questões sobre legislação, sinalização, direção defensiva, primeiros socorros e meio ambiente.</p><p><b>Recomendações:</b></p><ul><li>A prova tem <b>${M.n} questões</b> de múltipla escolha, sorteadas do banco a cada tentativa.</li><li>Cada questão possui apenas 1 alternativa correta.</li><li>Selecione uma alternativa e clique em “Responder”.</li><li>${M.time?`Tempo de prova: <b>${M.time} minutos</b>.`:'Sem limite de tempo.'}</li><li>${M.fb?'Após responder, a linha da resposta certa fica azul e a errada fica vermelha, com a letra correta indicada.':'O gabarito aparece somente ao final da prova.'}</li><li>Quantidade mínima de acertos para aprovação: <b>${min}</b> (70%).</li><li>Este simulado não substitui a prova oficial do DETRAN|ES.</li></ul>
 <label>Nome do candidato<input id="nm" autocomplete="name" placeholder="Digite seu nome"></label><button class="b g" id="bk">Voltar</button> <button class="b" id="go">Iniciar Simulado</button>`;
 $('#bk').onclick=home;
 $('#go').onclick=()=>begin($('#nm').value.trim()||'Candidato');}
-function begin(nome,tipo,lib){if(lib&&M.time)M=Object.assign({},M,{time:M.time*2});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
+function begin(nome,tipo,lib){if(lib&&M.time)M=Object.assign({},M,{time:M.time*2});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],e:q[6],cat:q[7],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
 S.el=0;S.timer=setInterval(()=>{S.el++;if(M.time){S.t--;if(S.t<=0){upd();return finish()}}upd()},1000);draw()}
 function cert(){const n=S.qs.length,ac=S.qs.filter((_,k)=>ok(k)).length,min=Math.ceil(n*.7);app.className='pg';
 app.innerHTML=`<div class="ce"><h1>Certificado de Simulado</h1><p>Certificamos que <b>${esc(S.nome)}</b> realizou o simulado “${S.m.nome}”${S.tipo?' ('+S.tipo+')':''}, obtendo <b>${ac} de ${n}</b> acertos em ${fmt(S.el)}.</p><p>Resultado: <b>${ac>=min?'APROVADO':'REPROVADO'}</b> (mínimo: ${min}).</p><p class="lg">${new Date().toLocaleString('pt-BR')} · Documento de treino, sem valor oficial.</p></div><div class="row"><button class="b" id="pr">Imprimir / salvar PDF</button><button class="b g" id="b2">Voltar</button></div>`;
 $('#pr').onclick=()=>print();$('#b2').onclick=result}
-function cpfOk(c){c=c.replace(/\D/g,'');if(c.length!=11||/^(\d)\1+$/.test(c))return 0;for(let t=9;t<11;t++){let x=0;for(let i=0;i<t;i++)x+=c[i]*(t+1-i);if((x*10%11)%10!=c[t])return 0}return 1}
 function login(){if(S)clearInterval(S.timer);app.className='';$('#cnt').textContent=$('#tmr').textContent='';
-app.innerHTML=`<div class="lg2"><div class="lh"><span style="font-size:34px">🧑‍💼</span>Entre com seus dados</div><div class="lf"><label for="ln">Nome</label><input type="text" id="ln" autocomplete="name"><label for="lc">CPF</label><input type="text" id="lc" inputmode="numeric" maxlength="14" autocomplete="off"><label for="lt">Tipo de Prova</label><select id="lt"><option>1ª Habilitação</option><option>Reciclagem</option><option>Atualização de CNH</option></select><span></span><label style="text-align:left"><input type="checkbox" id="lb">Prova com Libras</label><button class="ac" id="ac">Acessar</button></div><div style="text-align:center;font-size:13px;padding:8px 14px 0">${M.nome} · ${M.n} questões · ${M.time?'tempo de '+M.time+' min':'sem limite de tempo'} · mínimo de ${Math.ceil(M.n*.7)} acertos</div><div class="er" id="er"></div><div style="text-align:center"><button class="b g" id="bk">Voltar</button></div></div>`;
-$('#lc').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
+app.innerHTML=`<div class="lg2"><div class="lh"><span style="font-size:34px">🧑‍💼</span>Entre com seus dados</div><div class="lf"><label for="ln">Nome (opcional)</label><input type="text" id="ln" autocomplete="name" placeholder="Como quer ser chamado"><label for="lt">Tipo de Prova</label><select id="lt"><option>1ª Habilitação</option><option>Reciclagem</option><option>Atualização de CNH</option></select><span></span><label style="text-align:left"><input type="checkbox" id="lb">Prova com Libras</label><button class="ac" id="ac">Acessar</button></div><div style="text-align:center;font-size:13px;padding:8px 14px 0">${M.nome} · ${M.n} questões · ${M.time?'tempo de '+M.time+' min':'sem limite de tempo'} · mínimo de ${Math.ceil(M.n*.7)} acertos</div><div class="er" id="er"></div><div style="text-align:center"><button class="b g" id="bk">Voltar</button></div></div>`;
 $('#bk').onclick=home;
-$('#ac').onclick=()=>{const n=$('#ln').value.trim(),e=$('#er');if(!n)return e.textContent='Informe o nome';if(!cpfOk($('#lc').value))return e.textContent='CPF Inválido';begin(n,$('#lt').value,$('#lb').checked)}}
+$('#ac').onclick=()=>begin($('#ln').value.trim()||'Candidato',$('#lt').value,$('#lb').checked)}
 const cur=i=>S.sel[i]!=null?S.sel[i]:S.r[i],ok=i=>S.r[i]!=null&&S.qs[i].o[S.r[i]].c;
 function upd(){$('#cnt').textContent=S.fim?'':`${S.tipo?S.tipo+' · ':''}Perguntas respondidas: ${S.r.filter(v=>v!=null).length} de ${S.qs.length}`;$('#tmr').textContent=S.fim?'':'⏱ '+fmt(S.m.time?S.t:S.el);$('#tmr').style.color=S.m.time&&S.t<300?'#c00':''}
 function nxt(){const n=S.qs.length;for(let d=1;d<n;d++){const k=(S.i+d)%n;if(S.r[k]==null){S.i=k;S.v='q';return draw()}}S.v='sum';draw()}
 function draw(){if(S.v=='sum')return summary();upd();app.className='';
 const i=S.i,q=S.qs[i],n=S.qs.length,lk=S.fim||(S.m.fb&&S.r[i]!=null),c=q.o.findIndex(o=>o.c),v=cur(i);
-const fb=lk?`<p><b>${S.r[i]==null?'Sem resposta.':ok(i)?'Você acertou!':'Você errou.'}</b><br>Resposta correta: alternativa ${c+1} (letra ${L[c]}).</p>`:'';
+const fb=lk?`<p><b>${S.r[i]==null?'Sem resposta.':ok(i)?'Você acertou!':'Você errou.'}</b><br>Resposta correta: alternativa ${c+1} (letra ${L[c]}).</p>${isPremium()&&q.e?`<div class="exp">💡 ${esc(q.e)}</div>`:q.e?`<div class="lock">🔒 Questão comentada é Premium. <button class="b" id="pm3">Ver Premium</button></div>`:''}`:'';
 app.innerHTML=`<div class="qc"><div class="qt">Questão nº ${i+1} - ${esc(q.t)}</div>${q.g?`<div class="sg">${q.g}</div>`:''}</div>
 <div class="bt"><div><div class="hd">Escolha uma das alternativas abaixo.</div>${q.o.map((o,k)=>{let cl='ro';if(lk){if(o.c)cl+=' ok';else if(S.r[i]===k)cl+=' bad'}else if(v===k)cl+=' on';
 return`<div class="${cl}" data-k="${k}" tabindex="0" role="radio" aria-checked="${v===k}"><span class="nb">${k+1}</span><span class="tx">${o.x.startsWith('<svg')?o.x:esc(o.x)}</span></div>`}).join('')}</div>
@@ -832,16 +872,16 @@ document.querySelectorAll('.ro').forEach(e=>{e.onclick=()=>pick(e);e.onkeydown=e
 g('#cf',()=>{S.r[i]=v;delete S.sel[i];S.rev[i]=0;S.m.fb?draw():nxt()});
 g('#pl',()=>{S.rev[i]=1;nxt()});
 g('#nx',()=>{if(S.fim){S.i++;draw()}else nxt()});
-g('#pv',()=>{S.i--;draw()});g('#rs',result)}
+g('#pv',()=>{S.i--;draw()});g('#rs',result);g('#pm3',premium)}
 function summary(){const n=S.qs.length,f=S.qs.map((_,k)=>k).filter(k=>S.r[k]==null);upd();app.className='pg';
 app.innerHTML=`<h1>Resumo da prova</h1><p>Respondidas: <b>${n-f.length}</b> de ${n}.${f.length?` Sem resposta: questão(ões) ${f.map(k=>k+1).join(', ')}.`:''}</p><div class="row">${f.length?'<button class="b g" id="bq">Voltar às questões sem resposta</button>':''}<button class="b" id="fn">Finalizar prova</button></div>`;
 const b=$('#bq');if(b)b.onclick=()=>{S.i=f[0];S.v='q';draw()};
 $('#fn').onclick=()=>{if(!f.length||confirm(`Ainda há ${f.length} questão(ões) sem resposta. Deseja finalizar mesmo assim?`))finish()}}
-function finish(){clearInterval(S.timer);S.fim=1;S.v='q';upd();result()}
+function finish(){clearInterval(S.timer);S.fim=1;S.v='q';upd();showInterstitial(result)}
 function result(){const n=S.qs.length,ac=S.qs.filter((_,k)=>ok(k)).length,min=Math.ceil(n*.7),p=ac>=min,br=S.qs.filter((_,k)=>S.r[k]==null).length;
 app.className='pg';app.innerHTML=`<div class="res"><p class="lg">${esc(S.nome)}${S.tipo?' · '+S.tipo:''}</p><div class="n">${ac}/${n}</div><h1 style="color:var(${p?'--bl':'--rd'})">${p?'APROVADO':'REPROVADO'}</h1><p>${p?'Você atingiu o mínimo de '+min+' acertos.':'Mínimo exigido: '+min+' acertos. Revise o conteúdo e tente novamente.'}<br>Erros: ${n-ac-br} · Em branco: ${br} · Tempo: ${fmt(S.el)}</p>
-<button class="b" id="rv">Revisar questões</button> <button class="b g" id="ct">Certificado</button> <button class="b g" id="rt">Voltar ao início</button></div>`;
-$('#rv').onclick=()=>{S.i=0;draw()};$('#rt').onclick=home;$('#ct').onclick=cert}
+${statsHtml()}${adHtml('banner-result')}<button class="b" id="rv">Revisar questões</button> <button class="b g" id="ct">Certificado</button> <button class="b g" id="rt">Voltar ao início</button><p class="disc">${DISCLAIMER}</p></div>`;
+$('#rv').onclick=()=>{S.i=0;draw()};$('#rt').onclick=home;$('#ct').onclick=cert;const p2=$('#pm2');if(p2)p2.onclick=premium}
 home();
 </script>
 </body>
