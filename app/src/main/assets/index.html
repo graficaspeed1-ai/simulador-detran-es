@@ -86,7 +86,7 @@ const Q=[
 ["A categoria B habilita a conduzir veículos de até:","3.500 kg de PBT e 8 lugares, exceto o do condutor","5.000 kg de PBT","10 lugares, incluindo o do condutor","6.000 kg de PBT"],
 ["A Permissão para Dirigir (PPD) tem validade de:","1 ano","6 meses","2 anos","5 anos"],
 ["A linha dupla contínua amarela no centro da pista indica:","proibição de ultrapassagem nos dois sentidos","permissão de ultrapassagem","início de pista dupla","faixa exclusiva de ônibus"],
-["Crianças menores de 10 anos devem ser transportadas:","no banco traseiro, com dispositivo de retenção adequado","no banco da frente, no colo do adulto","no banco da frente, sem cinto","em qualquer lugar do veículo"],
+["Crianças menores de 10 anos e com menos de 1,45 m devem ser transportadas:","no banco traseiro, com dispositivo de retenção adequado","no banco da frente, no colo do adulto","no banco da frente, sem cinto","em qualquer lugar do veículo"],
 ["É proibido estacionar a menos de quantos metros do alinhamento da via transversal?","5 metros","2 metros","10 metros","15 metros"],
 ["Ao perceber aquaplanagem, o condutor deve:","tirar o pé do acelerador gradualmente e segurar firme o volante","frear bruscamente","acelerar para sair da água","girar o volante para os lados"],
 ["Em acidente com vítimas, a primeira providência é:","sinalizar o local e acionar o socorro","remover a vítima imediatamente","oferecer água à vítima","deixar o local rapidamente"],
@@ -95,11 +95,11 @@ const Q=[
 ["Em rotatória sem sinalização, tem preferência quem:","já está circulando por ela","vai entrar nela","vem pela direita","tem maior veículo"],
 ["As placas de advertência têm, em regra, formato:","losango, com fundo amarelo","circular, com fundo azul","octogonal, com fundo vermelho","retangular, com fundo verde"],
 ["As placas de regulamentação têm, em geral, forma:","circular, com borda vermelha","triangular, com borda preta","quadrada, com fundo amarelo","octogonal, com borda azul"],
-["Para conduzir ciclomotor, exige-se habilitação na categoria:","ACC","A","B","D"],
+["Para conduzir ciclomotor, exige-se:","ACC ou habilitação na categoria A","habilitação na categoria B","habilitação na categoria D","apenas documento de identidade"],
 ["Em rodovia de pista simples, a velocidade máxima para automóveis, sem sinalização, é de:","100 km/h","80 km/h","110 km/h","120 km/h"],
 ["Manter distância segura do veículo da frente depende:","da velocidade, das condições da pista e do veículo","apenas do tamanho do veículo","apenas da cor do veículo","somente do horário"],
 ["O pisca-alerta deve ser usado:","quando o veículo estiver imobilizado em emergência ou situação de perigo","para agradecer outro condutor","para estacionar em local proibido","em chuva leve, em movimento"],
-["Para conduzir, o condutor deve portar:","a CNH e o documento de licenciamento do veículo","somente o CPF","apenas o seguro do veículo","somente o título de eleitor"],
+["Para conduzir, o condutor deve portar:","a CNH e o documento de licenciamento do veículo, físicos ou digitais","somente o CPF","apenas o seguro do veículo","somente o título de eleitor"],
 ["O capacete é obrigatório para:","condutor e passageiro de motocicleta","apenas o condutor, fora da cidade","somente em rodovias","apenas à noite"],
 ["O cinto de segurança é obrigatório para:","condutor e todos os passageiros, em todas as vias","apenas o condutor","somente em rodovias","apenas os bancos da frente, na cidade"],
 ["Ao se aproximar de veículo de emergência com sirene e luz acesas, o condutor deve:","encostar à direita e parar, dando passagem","acelerar e seguir à frente","manter a faixa e a velocidade","parar no meio da pista"],
@@ -114,7 +114,7 @@ const Q=[
 ["O braço levantado do agente de trânsito significa:","parada obrigatória para todos os veículos","siga em frente","diminua a velocidade","vire à direita"],
 ["Em pista com várias faixas no mesmo sentido, a faixa da esquerda é destinada:","à ultrapassagem e aos veículos de maior velocidade","aos veículos mais lentos","somente a caminhões","ao estacionamento"],
 ["Pela Lei Seca, o condutor que dirige após ingerir bebida alcoólica:","pode ser penalizado mesmo com pequena quantidade de álcool","só é penalizado se estiver cambaleando","nunca é penalizado se beber pouco","só é penalizado à noite"],
-["Em regra, a suspensão do direito de dirigir por pontos ocorre ao atingir:","20 pontos em 12 meses, sem infração gravíssima","10 pontos em 12 meses","15 pontos em 6 meses","50 pontos em 12 meses"],
+["Em regra, a suspensão do direito de dirigir por pontos ocorre ao atingir, em 12 meses:","40 pontos sem infração gravíssima, 30 com uma e 20 com duas ou mais","20 pontos, sempre, qualquer que seja a natureza das infrações","40 pontos, sempre, qualquer que seja a natureza das infrações","50 pontos sem infração gravíssima"],
 ["Em rodovias fora das áreas urbanas, o farol baixo deve ficar aceso:","durante o dia e a noite","somente à noite","somente na chuva","somente em túneis"],
 ["O triângulo de sinalização serve para:","advertir os outros condutores sobre veículo parado na pista","identificar veículo de autoescola","indicar velocidade máxima","marcar vaga de estacionamento"],
 ["Ao dirigir com sono ou cansaço, o condutor deve:","parar em local seguro e descansar","abrir o vidro e continuar","aumentar o volume do som","acelerar para chegar logo"],
@@ -201,16 +201,16 @@ I|Telefone|📞
 I|Restaurante|🍴
 I|Hotel|🛏`.split('\n').map(l=>l.split('|'));
 // Infrações: descrição|natureza (l leve, m média, g grave, v gravíssima)
-const IN=`Dirigir sob influência de álcool|v
-Recusar-se a fazer o teste do bafômetro|v
+const IN=`Dirigir sob influência de álcool|v|s
+Recusar-se a fazer o teste do bafômetro|v|s
 Avançar o sinal vermelho do semáforo|v
-Participar de corrida não autorizada em via pública (racha)|v
+Participar de corrida não autorizada em via pública (racha)|v|s
 Dirigir sem possuir CNH|v
-Deixar de prestar socorro à vítima de acidente|v
+Deixar de prestar socorro à vítima de acidente|v|s
 Transportar criança sem dispositivo de retenção adequado|v
 Ultrapassar pela contramão em linha dupla contínua|v
-Conduzir motocicleta sem usar capacete|v
-Exceder em mais de 50% a velocidade máxima permitida|v
+Conduzir motocicleta sem usar capacete|v|s
+Exceder em mais de 50% a velocidade máxima permitida|v|s
 Deixar de dar preferência ao pedestre que está atravessando na faixa|v
 Transitar com o veículo sobre a calçada|v
 Dirigir sem usar o cinto de segurança|g
@@ -238,10 +238,12 @@ function mk(){const B=Q.slice();
 SG.forEach(([t,n,g])=>{const w=sh(SG.filter(s=>grp(s[0])==grp(t)&&s[1]!=n)).slice(0,3),im=svg(t,g);
 B.push(['A mensagem contida na placa ao lado é:',n,...w.map(s=>s[1]),im]);
 B.push([`Qual placa indica: “${n}”?`,im,...w.map(s=>svg(s[0],s[2]))])});
-IN.forEach(([d,c])=>{const o=Object.keys(NM).filter(k=>k!=c);
+IN.forEach(([d,c,s])=>{const o=Object.keys(NM).filter(k=>k!=c);
 B.push([`A infração “${d}” é classificada como:`,NM[c],...o.map(k=>NM[k])]);
-B.push([`Quantos pontos recebe o condutor que comete a infração “${d}”?`,PT[c]+' pontos',...o.map(k=>PT[k]+' pontos')])});
+B.push(s?[`Quantos pontos soma na CNH a infração “${d}”?`,'Não soma pontos: ela gera suspensão específica do direito de dirigir',PT[c]+' pontos',...o.slice(0,2).map(k=>PT[k]+' pontos')]
+:[`Quantos pontos recebe o condutor que comete a infração “${d}”?`,PT[c]+' pontos',...o.map(k=>PT[k]+' pontos')])});
 return B}
+const esc=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>[s/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');
 const L='ABCD',MODES=[
 {nome:'Teste rápido',n:10,time:0,fb:1,d:'10 perguntas sorteadas, com a resposta certa logo após cada questão. Sem cronômetro.'},
@@ -255,10 +257,10 @@ app.className='pg';app.innerHTML=`<h1>Simulado DETRAN|ES – ${M.nome}</h1><p>Pr
 <label>Nome do candidato<input id="nm" autocomplete="name" placeholder="Digite seu nome"></label><button class="b g" id="bk">Voltar</button> <button class="b" id="go">Iniciar Simulado</button>`;
 $('#bk').onclick=home;
 $('#go').onclick=()=>begin($('#nm').value.trim()||'Candidato');}
-function begin(nome,tipo,lib){if(lib&&M.time)M=Object.assign({},M,{time:100});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
+function begin(nome,tipo,lib){if(lib&&M.time)M=Object.assign({},M,{time:M.time*2});S={m:M,nome,tipo,qs:sh(mk()).slice(0,M.n).map(q=>({t:q[0],g:q[5],o:sh(q.slice(1,5).map((x,i)=>({x,c:!i})))})),sel:[],r:[],rev:[],i:0,T:M.time*60,t:M.time*60,fim:0,v:'q'};
 S.el=0;S.timer=setInterval(()=>{S.el++;if(M.time){S.t--;if(S.t<=0){upd();return finish()}}upd()},1000);draw()}
 function cert(){const n=S.qs.length,ac=S.qs.filter((_,k)=>ok(k)).length,min=Math.ceil(n*.7);app.className='pg';
-app.innerHTML=`<div class="ce"><h1>Certificado de Simulado</h1><p>Certificamos que <b>${S.nome.replace(/[<>&]/g,'')}</b> realizou o simulado “${S.m.nome}”${S.tipo?' ('+S.tipo+')':''}, obtendo <b>${ac} de ${n}</b> acertos em ${fmt(S.el)}.</p><p>Resultado: <b>${ac>=min?'APROVADO':'REPROVADO'}</b> (mínimo: ${min}).</p><p class="lg">${new Date().toLocaleString('pt-BR')} · Documento de treino, sem valor oficial.</p></div><div class="row"><button class="b" id="pr">Imprimir / salvar PDF</button><button class="b g" id="b2">Voltar</button></div>`;
+app.innerHTML=`<div class="ce"><h1>Certificado de Simulado</h1><p>Certificamos que <b>${esc(S.nome)}</b> realizou o simulado “${S.m.nome}”${S.tipo?' ('+S.tipo+')':''}, obtendo <b>${ac} de ${n}</b> acertos em ${fmt(S.el)}.</p><p>Resultado: <b>${ac>=min?'APROVADO':'REPROVADO'}</b> (mínimo: ${min}).</p><p class="lg">${new Date().toLocaleString('pt-BR')} · Documento de treino, sem valor oficial.</p></div><div class="row"><button class="b" id="pr">Imprimir / salvar PDF</button><button class="b g" id="b2">Voltar</button></div>`;
 $('#pr').onclick=()=>print();$('#b2').onclick=result}
 function cpfOk(c){c=c.replace(/\D/g,'');if(c.length!=11||/^(\d)\1+$/.test(c))return 0;for(let t=9;t<11;t++){let x=0;for(let i=0;i<t;i++)x+=c[i]*(t+1-i);if((x*10%11)%10!=c[t])return 0}return 1}
 function login(){if(S)clearInterval(S.timer);app.className='';$('#cnt').textContent=$('#tmr').textContent='';
@@ -272,9 +274,9 @@ function nxt(){const n=S.qs.length;for(let d=1;d<n;d++){const k=(S.i+d)%n;if(S.r
 function draw(){if(S.v=='sum')return summary();upd();app.className='';
 const i=S.i,q=S.qs[i],n=S.qs.length,lk=S.fim||(S.m.fb&&S.r[i]!=null),c=q.o.findIndex(o=>o.c),v=cur(i);
 const fb=lk?`<p><b>${S.r[i]==null?'Sem resposta.':ok(i)?'Você acertou!':'Você errou.'}</b><br>Resposta correta: alternativa ${c+1} (letra ${L[c]}).</p>`:'';
-app.innerHTML=`<div class="qc"><div class="qt">Questão nº ${i+1} - ${q.t}</div>${q.g?`<div class="sg">${q.g}</div>`:''}</div>
+app.innerHTML=`<div class="qc"><div class="qt">Questão nº ${i+1} - ${esc(q.t)}</div>${q.g?`<div class="sg">${q.g}</div>`:''}</div>
 <div class="bt"><div><div class="hd">Escolha uma das alternativas abaixo.</div>${q.o.map((o,k)=>{let cl='ro';if(lk){if(o.c)cl+=' ok';else if(S.r[i]===k)cl+=' bad'}else if(v===k)cl+=' on';
-return`<div class="${cl}" data-k="${k}" tabindex="0" role="radio" aria-checked="${v===k}"><span class="nb">${k+1}</span><span class="tx">${o.x}</span></div>`}).join('')}</div>
+return`<div class="${cl}" data-k="${k}" tabindex="0" role="radio" aria-checked="${v===k}"><span class="nb">${k+1}</span><span class="tx">${o.x.startsWith('<svg')?o.x:esc(o.x)}</span></div>`}).join('')}</div>
 <div class="sd">${fb}${S.fim?`<button class="pl" id="pv" ${i?'':'disabled'}>Anterior</button><button class="cf" id="nx" ${i<n-1?'':'disabled'}>Próxima</button><button class="pl" id="rs">Ver resultado</button>`:lk?`<button class="cf" id="nx">Próxima questão</button>`:`<p>${v==null?'Escolha uma alternativa.':`Você respondeu a alternativa ${v+1}. Deseja prosseguir?`}</p><button class="cf" id="cf" ${v==null?'disabled':''}>Confirmar</button><button class="pl" id="pl">Pular questão</button>`}</div></div>`;
 const g=(s,f)=>{const e=$(s);if(e)e.onclick=f};
 const pick=e=>{if(!lk){S.sel[i]=+e.dataset.k;draw()}};
@@ -289,7 +291,7 @@ const b=$('#bq');if(b)b.onclick=()=>{S.i=f[0];S.v='q';draw()};
 $('#fn').onclick=()=>{if(!f.length||confirm(`Ainda há ${f.length} questão(ões) sem resposta. Deseja finalizar mesmo assim?`))finish()}}
 function finish(){clearInterval(S.timer);S.fim=1;S.v='q';upd();result()}
 function result(){const n=S.qs.length,ac=S.qs.filter((_,k)=>ok(k)).length,min=Math.ceil(n*.7),p=ac>=min,br=S.qs.filter((_,k)=>S.r[k]==null).length;
-app.className='pg';app.innerHTML=`<div class="res"><p class="lg">${S.nome.replace(/[<>&]/g,'')}${S.tipo?' · '+S.tipo:''}</p><div class="n">${ac}/${n}</div><h1 style="color:var(${p?'--bl':'--rd'})">${p?'APROVADO':'REPROVADO'}</h1><p>${p?'Você atingiu o mínimo de '+min+' acertos.':'Mínimo exigido: '+min+' acertos. Revise o conteúdo e tente novamente.'}<br>Erros: ${n-ac-br} · Em branco: ${br} · Tempo: ${fmt(S.el)}</p>
+app.className='pg';app.innerHTML=`<div class="res"><p class="lg">${esc(S.nome)}${S.tipo?' · '+S.tipo:''}</p><div class="n">${ac}/${n}</div><h1 style="color:var(${p?'--bl':'--rd'})">${p?'APROVADO':'REPROVADO'}</h1><p>${p?'Você atingiu o mínimo de '+min+' acertos.':'Mínimo exigido: '+min+' acertos. Revise o conteúdo e tente novamente.'}<br>Erros: ${n-ac-br} · Em branco: ${br} · Tempo: ${fmt(S.el)}</p>
 <button class="b" id="rv">Revisar questões</button> <button class="b g" id="ct">Certificado</button> <button class="b g" id="rt">Voltar ao início</button></div>`;
 $('#rv').onclick=()=>{S.i=0;draw()};$('#rt').onclick=home;$('#ct').onclick=cert}
 home();
