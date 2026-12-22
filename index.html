@@ -581,7 +581,7 @@ const CONFIG={
  WHATSAPP:'5527997065678'           // só números, com DDI+DDD, ex.: 5527999999999
 };
 const isApp=()=>!!window.AndroidApp||location.protocol=='file:';
-function isPremium(){try{if(new URLSearchParams(location.search).get('premium')=='1')localStorage.setItem('simulado_premium','1');
+function isPremium(){try{
  if(window.AndroidApp&&AndroidApp.isPremium&&AndroidApp.isPremium())return true;
  return localStorage.getItem('simulado_premium')=='1'}catch(e){return false}}
 function setPremium(v){try{v?localStorage.setItem('simulado_premium','1'):localStorage.removeItem('simulado_premium')}catch(e){}}
