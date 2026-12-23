@@ -73,6 +73,57 @@ button,.ro,.cell{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .exp{background:#eef6ff;border-left:4px solid var(--bl);padding:10px;margin-top:10px;text-align:left;color:#123}
 .lock{background:#fff8e1;border:1px solid #f0b400;border-radius:6px;padding:12px;margin:12px 0;color:#222}
 .pixbox{text-align:center;margin:14px 0}.pixbox canvas{background:#fff;border:1px solid var(--bd);border-radius:8px;max-width:100%}.pixbox textarea{width:100%;font:12px monospace;padding:8px;border:1px solid var(--bd);border-radius:4px;margin:8px 0;word-break:break-all}.preco{font-size:30px;font-weight:700;color:var(--pri)}#ucode{text-transform:uppercase;letter-spacing:2px;font-weight:700}
+
+/* ===== Acabamento visual de botoes (23/12/2026) - somente CSS ===== */
+button,.ro,.op,.cell{-webkit-tap-highlight-color:transparent}
+button,.md button,.ro,.op,.cell{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease,opacity .15s ease}
+/* Principal: um destaque forte por tela (comecar, desbloquear, proxima/confirmar) */
+button.b:not(.g){min-height:56px;padding:14px 24px;border:1px solid #123c4d;border-radius:12px;background:linear-gradient(180deg,#25657f,#17485c);color:#fff;font-size:16px;font-weight:700;letter-spacing:.2px;line-height:1.25;box-shadow:0 3px 0 #0f3140,0 6px 14px rgba(18,60,77,.28)}
+.prem button.b:not(.g),.lock button.b:not(.g){width:100%}
+button.b:not(.g):active{transform:translateY(2px);box-shadow:0 1px 0 #0f3140,0 2px 6px rgba(18,60,77,.25);background:linear-gradient(180deg,#1d546c,#123c4d)}
+/* Secundario discreto (voltar, copiar, restaurar) */
+button.b.g,button.g{min-height:48px;padding:11px 18px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px;font-weight:600;line-height:1.25;box-shadow:0 1px 3px rgba(20,40,60,.10)}
+button.b.g:active,button.g:active{transform:translateY(1px);background:var(--sel);box-shadow:none}
+/* Cartoes de escolha de modo */
+.md{gap:12px}
+.md button{min-height:68px;padding:16px 18px;border-radius:14px;border-left-width:6px;box-shadow:0 2px 8px rgba(20,40,60,.10);line-height:1.35}
+.md button:active{transform:translateY(1px) scale(.995);background:var(--sel);box-shadow:0 1px 3px rgba(20,40,60,.12)}
+/* Alternativas de resposta: alvo grande e retorno ao tocar */
+.ro{min-height:56px;padding:12px 14px;font-size:15px;line-height:1.4}
+.ro:active{background:#cfe6f7;box-shadow:inset 5px 0 0 #1b3fa0}
+.ro.on{box-shadow:inset 5px 0 0 #1b3fa0}
+.ro .nb{width:48px;height:36px;border-radius:9px;box-shadow:0 1px 3px rgba(20,40,60,.18)}
+.ro.on .nb{box-shadow:0 2px 6px rgba(27,63,160,.35)}
+.op{min-height:52px;padding:12px 14px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;line-height:1.4}
+.op:active{background:var(--sel);transform:scale(.995)}
+.op.ok,.op.bad{border-color:transparent}
+/* Botoes laterais da prova: confirmar/proxima forte, anterior discreto */
+.sd button{min-height:52px;padding:12px 10px;border-radius:11px;font-size:15px;line-height:1.25}
+.sd button.cf{min-height:56px;border:1px solid #4c8a1d;background:linear-gradient(180deg,#b9ef6a,#6fc22e);color:#123;box-shadow:0 3px 0 #4c8a1d,0 6px 12px rgba(76,138,29,.25)}
+.sd button.cf:active{transform:translateY(2px);box-shadow:0 1px 0 #4c8a1d;background:linear-gradient(180deg,#a5e04f,#5fae24)}
+.sd button.pl{border:1px solid #c9a400;background:linear-gradient(180deg,#fff3a6,#f2d24b);color:#3d3200;box-shadow:0 2px 0 #c9a400}
+.sd button.pl:active{transform:translateY(1px);box-shadow:none;background:linear-gradient(180deg,#ffe66b,#e9b800)}
+/* Botao de acesso da tela inicial */
+.ac{min-height:56px;border-radius:12px;box-shadow:0 3px 0 #2c4a70,0 6px 14px rgba(30,60,100,.30)}
+.ac:active{transform:translateY(2px);box-shadow:0 1px 0 #2c4a70;background:linear-gradient(180deg,#9db4d2,#5d7ea6)}
+/* Grade de questoes: alvo maior */
+.g20{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.cell{height:40px;min-height:40px;border-radius:8px;font-size:14px;font-weight:600}
+.cell:active{transform:scale(.96)}
+.ro.ok:active{background:var(--bl);box-shadow:none}.ro.bad:active{background:var(--rd);box-shadow:none}
+.op.ok:active{background:var(--bl)}.op.bad:active{background:var(--rd)}
+/* Desabilitado claro, sem sombra nem movimento */
+button:disabled,.sd button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+/* Foco visivel em tudo que e tocavel */
+button:focus-visible,.md button:focus-visible,.ro:focus-visible,.op:focus-visible,.cell:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+@media(hover:hover){
+ button.b:not(.g):hover{background:linear-gradient(180deg,#2c7492,#1b546c)}
+ button.b.g:hover,button.g:hover{border-color:var(--pri);color:var(--pri)}
+ .md button:hover{box-shadow:0 4px 14px rgba(20,40,60,.16)}
+ .sd button.cf:hover{background:linear-gradient(180deg,#c6f47e,#7ccf38)}
+ .cell:hover{border-color:var(--pri)}
+}
+@media(prefers-reduced-motion:reduce){button,.md button,.ro,.op,.cell{transition:none}button:active,.md button:active,.op:active,.cell:active{transform:none}}
 </style>
 </head>
 <body>
